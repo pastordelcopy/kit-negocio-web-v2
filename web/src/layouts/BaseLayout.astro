@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import '../styles/moderno.css';
+import '../styles/editorial.css';
+import { getContenido, temas, estilos } from '../lib/contenido';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Consentimiento from '../components/Consentimiento.astro';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  noindex?: boolean;
+  imagen?: string;
+  imagenAlt?: string;
+  tipo?: 'website' | 'article';
+  fechaPublicacion?: string;
+  fechaModificacion?: string;
+}
+const c = await getContenido();
+const {
+  titulo = c.buscadores.titulo,
+  descripcion = c.buscadores.descripcion,
+  noindex = false,
+  imagen,
+  imagenAlt = c.portada.alt,
+  tipo = 'website',
+  fechaPublicacion,
+  fechaModificacion,
+} = Astro.props;
+const t = temas[c.negocio.tema] ?? temas.verde;
+const estilo = estilos.includes(c.negocio.estilo) ? c.negocio.estilo : 'clasico';
+// Solo se aceptan códigos con el formato esperado; cualquier otra cosa se ignora
+const valido = (v: string | undefined, re: RegExp) => (v && re.test(v) ? v : '');
+const searchConsole = valido(c.buscadores.searchConsole, /^[\w-]{20,100}$/);
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+// Las redes no muestran SVG: solo se usa una imagen para compartir si es de otro formato
+const ogImagen = [imagen, c.buscadores.imagenCompartir, c.portada.imagen]
+  .filter((i): i is string => Boolean(i) && !/\.svg(\?|$)/i.test(i as string))
+  .map((i) => new URL(i, Astro.site).href)[0];
+const ga4 = valido(c.buscadores.ga4, /^G-[A-Z0-9]{4,20}$/);
+const gtm = valido(c.buscadores.gtm, /^GTM-[A-Z0-9]{4,15}$/);
+const pixel = valido(c.buscadores.metaPixel, /^\d{8,20}$/);
+---
+<!doctype html>
+<html lang="es" data-estilo={estilo} style={`--principal:${t.principal};--oscuro:${t.oscuro};--suave:${t.suave};--acento:${t.acento ?? '#FFB33F'};--tierra:${t.tierra ?? t.oscuro}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonica} />
+    {c.blog.mostrar && <link rel="alternate" type="application/rss+xml" title={`${c.negocio.nombre} — ${c.blog.titulo}`} href={new URL('/rss.xml', Astro.site).href} />}
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={c.negocio.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    {ogImagen && <meta property="og:image" content={ogImagen} />}
+    {ogImagen && imagenAlt && <meta property="og:image:alt" content={imagenAlt} />}
+    {tipo === 'article' && fechaPublicacion && <meta property="article:published_time" content={fechaPublicacion} />}
+    {tipo === 'article' && fechaModificacion && <meta property="article:modified_time" content={fechaModificacion} />}
+    <meta name="twitter:card" content={ogImagen ? 'summary_large_image' : 'summary'} />
+    {ogImagen && <meta name="twitter:image" content={ogImagen} />}
+    <slot name="head" />
+    {searchConsole && <meta name="google-site-verification" content={searchConsole} />}
+  </head>
+  <body>
+    {c.esEjemplo && <div class="aviso-ejemplo">Negocio ficticio de ejemplo para el curso: los datos no son reales.</div>}
+    <Header />
+    <main><slot /></main>
+    <Footer />
+    {estilo === 'moderno' && (
+      <script is:inline>
+        // Las secciones aparecen al llegar a ellas. Sin JavaScript o con "reducir movimiento" se ve todo desde el principio.
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+          document.documentElement.classList.add('anim');
+          const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: 0.12 });
+          document.querySelectorAll('main section:not(.portada), .tarjeta, .entrada').forEach((el) => io.observe(el));
+        }
+      </script>
+    )}
+    {(ga4 || gtm || pixel) && <Consentimiento ga4={ga4} gtm={gtm} pixel={pixel} />}
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "kit-negocio",
+  "private": true,
+  "description": "Kit del curso: web de presentación y captación (Astro) con contenido editable",
+  "scripts": {
+    "diagnosticar": "node scripts/diagnostico.mjs",
+    "auditar": "node .agents/skills/web-quality-audit/scripts/analyze.mjs",
+    "empezar": "node scripts/empezar.mjs",
+    "instalar": "node scripts/empezar.mjs --sin-servidor",
+    "configurar": "node scripts/configurar.mjs",
+    "mcp": "node scripts/mcp.mjs",
+    "semilla": "node scripts/panel.mjs semilla",
+    "publicar-panel": "node scripts/panel.mjs publicar",
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build"
+  }
+}

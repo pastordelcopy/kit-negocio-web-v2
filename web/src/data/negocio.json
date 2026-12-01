@@ -1,0 +1,284 @@
+{
+    "_aviso":  "NEGOCIO REAL. Contenido inicial para Copy Rural; los datos comerciales proceden de la memoria del proyecto y el branding compartido.",
+    "esEjemplo":  false,
+    "negocio":  {
+                    "nombre":  "Copy Rural",
+                    "descripcion":  "Historias Escondidas: relatos audiovisuales de ficción creados a partir de hechos documentados para organizaciones con una historia que contar.",
+                    "tipoNegocio":  "ProfessionalService",
+                    "telefono":  "",
+                    "email":  "hola@copyrural.com",
+                    "whatsapp":  "",
+                    "zona":  "Madrid",
+                    "horario":  "",
+                    "instagram":  "",
+                    "youtube":  "",
+                    "tiktok":  "",
+                    "facebook":  "",
+                    "otraRedNombre":  "",
+                    "otraRed":  "",
+                    "tema":  "marca",
+                    "estilo":  "editorial"
+                },
+    "portada":  {
+                    "titular":  "El pasado de tu organización merece contarse como una historia.",
+                    "presentacion":  "Investigamos un episodio documentado y lo convertimos en una pieza audiovisual de ficción. Los hechos sostienen el relato; las recreaciones se presentan con transparencia.",
+                    "textoBoton":  "Hablemos de tu historia",
+                    "imagen":  "/brand/copy-rural-campos.jpg",
+                    "alt":  "Ilustración de campos y árboles dibujada a tinta, extraída del manual de marca de Copy Rural."
+                },
+    "servicios":  [
+                      {
+                          "orden":  1,
+                          "nombre":  "Investigación documental",
+                          "descripcion":  "Conocemos el objetivo de la organización, localizamos fuentes y seleccionamos un episodio con potencial narrativo.",
+                          "precio":  ""
+                      },
+                      {
+                          "orden":  2,
+                          "nombre":  "Guion de ficción",
+                          "descripcion":  "Construimos un relato ambientado en un momento concreto. Los personajes y diálogos pueden ser ficticios, sin contradecir los hechos documentados.",
+                          "precio":  ""
+                      },
+                      {
+                          "orden":  3,
+                          "nombre":  "Recreación audiovisual",
+                          "descripcion":  "Producimos una pieza breve con imágenes, narración, música y subtítulos en español, preparada en formatos 16:9 y 9:16.",
+                          "precio":  ""
+                      }
+                  ],
+    "sobre":  {
+                  "mostrar":  true,
+                  "titulo":  "Una ficción con raíces documentadas",
+                  "texto":  "La investigación es la base de cada historia. Distinguimos los hechos documentados de las reconstrucciones por inferencia y de los elementos ficticios, y dejamos claro que la pieza es una recreación, no material de archivo.",
+                  "puntos":  [
+                                 "Una historia y una pieza audiovisual individual.",
+                                 "El cliente revisa y aprueba el guion antes de producir las imágenes.",
+                                 "La entrega incluye un dossier breve de fuentes y una indicación de que es una recreación.",
+                                 "Los formatos, usos, calendario y revisiones se acuerdan en cada propuesta."
+                             ]
+              },
+    "resenas":  {
+                    "mostrar":  false,
+                    "titulo":  "Lo que dicen nuestros clientes",
+                    "texto":  "Valoraciones verificables en nuestros perfiles públicos.",
+                    "urlDejarResena":  "",
+                    "textoBotonResena":  "Dejar una reseña",
+                    "perfiles":  [
+                                     {
+                                         "plataforma":  "Google Maps",
+                                         "nombrePersonalizado":  "",
+                                         "url":  "https://www.google.com/maps",
+                                         "nota":  "4,9 / 5",
+                                         "total":  "24 reseñas (ejemplo)"
+                                     },
+                                     {
+                                         "plataforma":  "ProvenExpert",
+                                         "nombrePersonalizado":  "",
+                                         "url":  "https://www.provenexpert.com/es-es/",
+                                         "nota":  "4,9 / 5",
+                                         "total":  "Perfil verificado (ejemplo)"
+                                     }
+                                 ],
+                    "lista":  [
+                                  {
+                                      "autor":  "Marta G. (ejemplo)",
+                                      "detalleAutor":  "Diseño de terraza en Chamberí",
+                                      "estrellas":  5,
+                                      "texto":  "Vinieron a medir la orientación, nos propusieron plantas que aguantan el sol de tarde y dejaron el riego automático instalado en un día.",
+                                      "fecha":  "Octubre 2026",
+                                      "fuente":  "Google Maps",
+                                      "fuentePersonalizada":  "",
+                                      "urlFuente":  ""
+                                  },
+                                  {
+                                      "autor":  "Comunidad C/ Alcalá (ejemplo)",
+                                      "detalleAutor":  "Mantenimiento mensual en Madrid",
+                                      "estrellas":  5,
+                                      "texto":  "Puntuales cada mes y con informe claro de lo que podan o revisan en el jardín comunitario.",
+                                      "fecha":  "Septiembre 2026",
+                                      "fuente":  "ProvenExpert",
+                                      "fuentePersonalizada":  "",
+                                      "urlFuente":  ""
+                                  }
+                              ]
+                },
+    "preguntas":  [
+                      {
+                          "pregunta":  "¿Es un documental?",
+                          "respuesta":  "No. Es un relato de ficción ambientado en el pasado y construido a partir de hechos documentados. La pieza identifica claramente que se trata de una recreación."
+                      },
+                      {
+                          "pregunta":  "¿Qué puede convertirse en una historia?",
+                          "respuesta":  "Un edificio, una persona, un producto, un documento, un acontecimiento, una tradición u otro recurso del pasado de la organización, siempre que exista base documental suficiente."
+                      },
+                      {
+                          "pregunta":  "¿Qué incluye el proyecto?",
+                          "respuesta":  "Una pieza audiovisual, el guion aprobado, un dossier breve de fuentes y una indicación final sobre la naturaleza ficticia y recreada de la pieza. El alcance se concreta en cada propuesta."
+                      },
+                      {
+                          "pregunta":  "¿Cuánto dura y cuánto cuesta?",
+                          "respuesta":  "La duración, el calendario, los formatos, las revisiones, los usos y el precio se definen según la investigación y el alcance acordado. No hay una tarifa única publicada."
+                      }
+                  ],
+    "contacto":  {
+                     "texto":  "Cuéntame qué quiere comunicar tu organización, a quién se dirige y qué historia o recurso del pasado te gustaría explorar. También puedes escribir a hola@copyrural.com.",
+                     "mostrarFormulario":  true
+                 },
+    "newsletter":  {
+                       "mostrar":  false,
+                       "titulo":  "Recibe nuestros consejos",
+                       "texto":  "Un correo de vez en cuando con ideas útiles para tu terraza o jardín.",
+                       "textoBoton":  "Suscribirme",
+                       "consentimiento":  "Acepto recibir la newsletter por email. Puedo darme de baja cuando quiera."
+                   },
+    "consultaWhatsapp":  {
+                             "mostrar":  false,
+                             "titulo":  "Escríbenos por WhatsApp",
+                             "texto":  "Déjanos tu nombre y tu consulta y se abrirá WhatsApp con el mensaje ya escrito.",
+                             "textoBoton":  "Enviar por WhatsApp",
+                             "consentimiento":  "Acepto que guardéis mis datos para atender mi consulta."
+                         },
+    "reservas":  {
+                     "mostrar":  false,
+                     "titulo":  "Reserva tu cita",
+                     "texto":  "Elige el día, la duración y una hora libre. Te confirmamos la reserva enseguida.",
+                     "textoBoton":  "Reservar",
+                     "consentimiento":  "Acepto que guardéis mis datos para gestionar la reserva.",
+                     "duraciones":  [
+                                        60
+                                    ],
+                     "precioPorHora":  0,
+                     "horaInicio":  "09:00",
+                     "horaFin":  "18:00",
+                     "dias":  [
+                                  1,
+                                  2,
+                                  3,
+                                  4,
+                                  5
+                              ],
+                     "antelacionHoras":  24,
+                     "diasMaximos":  60
+                 },
+    "buscadores":  {
+                       "titulo":  "Historias Escondidas | Copy Rural",
+                       "descripcion":  "Copy Rural investiga el pasado de organizaciones y lo convierte en relatos audiovisuales de ficción basados en hechos documentados.",
+                       "publicarLlmsTxt":  true,
+                       "searchConsole":  "",
+                       "ga4":  "",
+                       "gtm":  "",
+                       "metaPixel":  "",
+                       "imagenCompartir":  "/brand/copy-rural-logo.png"
+                   },
+    "legal":  {
+                  "titular":  "Carlos Rubio Sancho",
+                  "nif":  "17447446Z",
+                  "domicilio":  "C/ Princesa de Éboli 2, Madrid",
+                  "plazoConservacion":  "durante el tiempo necesario para atender la consulta",
+                  "tipoVenta":  "fisica",
+                  "plazoEntrega":  "3 a 5 días laborables (ejemplo)",
+                  "devoluciones":  "14 días naturales desde la recepción, con el producto sin usar (ejemplo)"
+              },
+    "blog":  {
+                 "mostrar":  false,
+                 "titulo":  "Blog",
+                 "introduccion":  "Consejos prácticos para cuidar tu terraza o tu jardín.",
+                 "comentarios":  false,
+                 "cusdisId":  "",
+                 "entradas":  [
+
+                              ]
+             },
+    "catalogo":  {
+                     "mostrar":  false,
+                     "titulo":  "Catálogo",
+                     "introduccion":  "Plantas, macetas y accesorios que usamos en nuestros proyectos.",
+                     "textoBoton":  "Consultar",
+                     "tienda":  false,
+                     "textoBotonPago":  "Comprar",
+                     "categorias":  [
+
+                                    ],
+                     "productos":  [
+
+                                   ]
+                 },
+    "enlaces":  {
+                    "mostrar":  false,
+                    "titulo":  "Estudio Almendro",
+                    "bio":  "Diseño y mantenimiento de terrazas y jardines pequeños en Madrid.",
+                    "imagen":  "",
+                    "alt":  "",
+                    "botones":  [
+                                    {
+                                        "etiqueta":  "Pide presupuesto para tu terraza",
+                                        "url":  "/#contacto",
+                                        "destacado":  true
+                                    },
+                                    {
+                                        "etiqueta":  "Consejos en el blog",
+                                        "url":  "/blog",
+                                        "destacado":  false
+                                    }
+                                ],
+                    "mostrarWhatsapp":  true,
+                    "mostrarUltimasEntradas":  true,
+                    "mostrarRedes":  true,
+                    "noindex":  false
+                },
+    "paginas":  [
+                    {
+                        "slug":  "quienes-somos",
+                        "titulo":  "Quiénes somos",
+                        "tipo":  "pagina",
+                        "subtitulo":  "Un estudio pequeño de jardinería en Madrid que trabaja en persona y con presupuesto cerrado.",
+                        "imagen":  "",
+                        "alt":  "",
+                        "mostrar":  false,
+                        "mostrarEnMenu":  true,
+                        "orden":  1,
+                        "textoMenu":  "Quiénes somos",
+                        "mostrarContacto":  true,
+                        "textoBotonContacto":  "",
+                        "mostrarNewsletter":  false,
+                        "seoTitulo":  "",
+                        "seoDescripcion":  "",
+                        "noindex":  false,
+                        "faqs":  [
+
+                                 ],
+                        "cuerpo":  [
+                                       "Trabajamos directamente contigo desde la visita inicial hasta el mantenimiento mensual, proponiendo plantas adaptadas a la orientación real de tu terraza.",
+                                       "Antes de empezar entregamos siempre una lista clara de tareas, plantas y presupuesto por escrito."
+                                   ]
+                    },
+                    {
+                        "slug":  "campana-terrazas",
+                        "titulo":  "Puesta a punto de terrazas en Madrid",
+                        "tipo":  "landing",
+                        "subtitulo":  "Visita de valoración, propuesta de plantas resistentes y presupuesto por escrito en 48 horas.",
+                        "imagen":  "/img-portada.svg",
+                        "alt":  "Imagen de ejemplo",
+                        "mostrar":  false,
+                        "mostrarEnMenu":  false,
+                        "orden":  2,
+                        "textoMenu":  "",
+                        "mostrarContacto":  true,
+                        "textoBotonContacto":  "Solicitar visita de valoración",
+                        "mostrarNewsletter":  false,
+                        "seoTitulo":  "",
+                        "seoDescripcion":  "",
+                        "noindex":  false,
+                        "faqs":  [
+                                     {
+                                         "pregunta":  "¿Cuánto dura la visita inicial?",
+                                         "respuesta":  "Alrededor de 30 minutos para medir orientación, sol y tomas de agua."
+                                     }
+                                 ],
+                        "cuerpo":  [
+                                       "Si tu terraza se seca cada verano o no sabes qué macetas elegir, preparamos un plan sencillo adaptado al sol y al viento de tu vivienda.",
+                                       "Trabajamos en Madrid capital y zona norte, sin compromiso hasta aprobar el presupuesto."
+                                   ]
+                    }
+                ]
+}

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout titulo="Consulta enviada" noindex>
+  <div class="texto-legal">
+    <h1>Gracias, hemos recibido tu consulta</h1>
+    <p>Te responderemos lo antes posible.</p>
+    <p><a class="boton" href="/">Volver al inicio</a></p>
+  </div>
+  <script is:inline>
+    if (typeof window.__metaTrack === 'function') window.__metaTrack('Lead');
+    else (window.__metaCola = window.__metaCola || []).push(['Lead']);
+  </script>
+</BaseLayout>

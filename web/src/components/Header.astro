@@ -1,0 +1,20 @@
+---
+import { getContenido, catalogoVisible, paginasMenu } from '../lib/contenido';
+const c = await getContenido();
+const menuPaginas = paginasMenu(c);
+---
+<header>
+  <div class="contenedor">
+    <a class="marca" href="/" aria-label="Copy Rural, inicio">
+      <img src="/brand/copy-rural-logo.png" alt="Copy Rural" width="150" height="96" />
+    </a>
+    <nav aria-label="Principal">
+      <a href="/#servicios">Servicios</a>
+      {catalogoVisible(c) && <a href="/catalogo">{c.catalogo.titulo}</a>}
+      {c.sobre.mostrar && <a href="/#sobre">Quiénes somos</a>}
+      {menuPaginas.map((p) => <a href={`/${p.slug}`}>{p.textoMenu || p.titulo}</a>)}
+      {c.blog.mostrar && <a href="/blog">Blog</a>}
+      <a href="/#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>

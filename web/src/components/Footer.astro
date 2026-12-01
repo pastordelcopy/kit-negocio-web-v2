@@ -1,0 +1,54 @@
+---
+import { getContenido, catalogoVisible, hayVenta, redesSociales, paginasMenu } from '../lib/contenido';
+const c = await getContenido();
+const n = c.negocio;
+const redes = redesSociales(n);
+const menuPaginas = paginasMenu(c);
+const seguimiento = Boolean(c.buscadores.ga4 || c.buscadores.gtm || c.buscadores.metaPixel);
+---
+<footer>
+  <div class="contenedor pie">
+    <div>
+      <p class="pie-titulo">{n.nombre}</p>
+      <p>{n.descripcion}</p>
+      {redes.length > 0 && (
+        <div class="redes">
+          {redes.map((r) => <a href={r.url} target="_blank" rel="noopener noreferrer me">{r.nombre}</a>)}
+        </div>
+      )}
+    </div>
+    <nav aria-label="Pie de página">
+      <p class="pie-titulo">Navegación</p>
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        {c.servicios.length > 0 && <li><a href="/#servicios">Servicios</a></li>}
+        {catalogoVisible(c) && <li><a href="/catalogo">{c.catalogo.titulo}</a></li>}
+        {c.sobre.mostrar && <li><a href="/#sobre">Quiénes somos</a></li>}
+        {menuPaginas.map((p) => <li><a href={`/${p.slug}`}>{p.textoMenu || p.titulo}</a></li>)}
+        {c.blog.mostrar && <li><a href="/blog">{c.blog.titulo}</a></li>}
+        {c.enlaces.mostrar && <li><a href="/enlaces">Enlaces</a></li>}
+        {c.preguntas.length > 0 && <li><a href="/#preguntas">Preguntas frecuentes</a></li>}
+        {c.newsletter.mostrar && <li><a href="/#newsletter">Newsletter</a></li>}
+        <li><a href="/#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="pie-titulo">Contacto</p>
+      <ul>
+        {n.telefono && <li><a href={`tel:${n.telefono.replace(/\s/g, '')}`}>{n.telefono}</a></li>}
+        {n.email && <li><a href={`mailto:${n.email}`}>{n.email}</a></li>}
+        {n.zona && <li>{n.zona}</li>}
+      </ul>
+    </div>
+    <div>
+      <p class="pie-titulo">Legal</p>
+      <ul>
+        <li><a href="/aviso-legal">Aviso legal</a></li>
+        <li><a href="/privacidad">Privacidad</a></li>
+        {hayVenta(c) && <li><a href="/condiciones">Condiciones de venta</a></li>}
+        {seguimiento && <li><a href="#cookies" onclick="window.abrirCookies && window.abrirCookies(); return false;">Cookies</a></li>}
+      </ul>
+    </div>
+  </div>
+  <p class="contenedor creditos">Creado con <a href="https://martamak.es" target="_blank" rel="noopener">martamak.es</a></p>
+</footer>

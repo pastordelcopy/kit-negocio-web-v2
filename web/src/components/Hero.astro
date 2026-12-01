@@ -1,0 +1,21 @@
+---
+import { getContenido } from '../lib/contenido';
+const c = await getContenido();
+const { portada, negocio } = c;
+const wa = negocio.whatsapp
+  ? `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent('Hola, quiero información')}`
+  : null;
+---
+<section class="portada">
+  <div class="contenedor">
+    <div class="portada-contenido">
+      <h1>{portada.titular}</h1>
+      <p>{portada.presentacion}</p>
+      <div class="acciones">
+        {portada.textoBoton && <a class="boton" href="#contacto">{portada.textoBoton}</a>}
+        {wa && <a class="boton secundario" href={wa}>Escríbenos por WhatsApp</a>}
+      </div>
+    </div>
+  </div>
+  {portada.imagen && <div class="portada-arte"><img src={portada.imagen} alt={portada.alt ?? ""} width="1700" height="337" /></div>}
+</section>
