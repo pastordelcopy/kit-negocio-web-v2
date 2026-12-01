@@ -141,8 +141,10 @@ En tu ordenador, los cambios que publiques en el panel se ven al **recargar la p
 
    | Variable | Valor |
    |---|---|
-   | `SANITY_PROJECT_ID` | tu Project ID de Sanity |
-   | `SANITY_DATASET` | `production` |
+   | `PUBLIC_SANITY_PROJECT_ID` | `1srp8zxl` |
+   | `PUBLIC_SANITY_DATASET` | `production` |
+   | `SANITY_PROJECT_ID` | `1srp8zxl` (también lo usan las funciones serverless) |
+   | `SANITY_DATASET` | `production` (también lo usan las funciones serverless) |
    | `SITE_URL` | la dirección de tu web, sin barra final (si aún no la sabes, mira el paso siguiente) |
 
 5. Pulsa **Deploy**. Cuando termine, Netlify te da una dirección del tipo `https://nombre.netlify.app`.
@@ -237,6 +239,6 @@ Si la IA no lo resuelve, enséñale el error a quien te da el curso.
 | Pide iniciar sesión | `cd studio`, `npx sanity login`, elige GitHub. |
 | Abro el panel desde Netlify y sale «La conexión no es privada» | El panel está en `https://nombre-de-tu-panel.sanity.studio`, no en Netlify. |
 | Publico en el panel y la web no cambia | Mira en Netlify, **Deploys**: si no aparece despliegue nuevo, revisa el webhook del paso 7 (URL, dataset `production`, activado). Mientras tanto, **Trigger deploy → Deploy site** lo lanza a mano. |
-| La web sale con datos de ejemplo | Falta `SANITY_PROJECT_ID` en Netlify, o está mal escrito. Corrígelo y relanza el despliegue. |
+| La web sale con datos de ejemplo | Falta `PUBLIC_SANITY_PROJECT_ID` en Netlify, o está mal escrito. Corrígelo y relanza el despliegue. |
 | La instalación (`npm run instalar`) termina con `ERR` en rojo | Comprueba tu conexión a internet y vuelve a ejecutar el mismo comando. Si se repite, copia las últimas líneas y pregúntaselas a una IA (ver «Pregunta a una IA») o enséñaselas a quien te da el curso. |
 | Netlify marca el despliegue como *Failed* | Ábrelo, copia las últimas líneas del registro y pregúntaselas a una IA (ver «Pregunta a una IA») o enséñaselas a quien te da el curso. |

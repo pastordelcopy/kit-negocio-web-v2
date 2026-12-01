@@ -1,7 +1,7 @@
 // Única puerta de entrada al contenido de la web.
-// Si hay un proyecto de Sanity configurado (SANITY_PROJECT_ID), lee de ahí al compilar;
+// Si hay un proyecto de Sanity configurado (PUBLIC_SANITY_PROJECT_ID), lee de ahí al compilar;
 // si no, usa el archivo local src/data/negocio.json (datos de ejemplo).
-import { createClient } from '@sanity/client';
+import { sanityClient } from 'sanity:client';
 import datos from '../data/negocio.json';
 import { optimizada } from './imagenes';
 import { aHtml, parrafosAHtml } from './texto';
@@ -66,8 +66,7 @@ export const temas: Record<string, { principal: string; oscuro: string; suave: s
 
 export const estilos = ['clasico', 'moderno', 'editorial'];
 
-const projectId = import.meta.env.SANITY_PROJECT_ID ?? 'vhx7wlp0';
-const dataset = import.meta.env.SANITY_DATASET ?? 'production';
+const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID;
 
 const consulta = `{
   "negocio": *[_id == "negocio"][0]{nombre, descripcion, tipoNegocio, telefono, email, whatsapp, zona, horario, tema, estilo, instagram, youtube, tiktok, facebook, otraRedNombre, otraRed},
@@ -238,9 +237,13 @@ export function slugEtiqueta(t: string): string {
 }
 
 async function desdeSanity(): Promise<Contenido> {
-  const cliente = createClient({ projectId, dataset, apiVersion: '2025-01-01', useCdn: false });
-  const r = await cliente.fetch(consulta);
+  const r = await sanityClient.fetch(consulta);
   // Si falta un apartado en el panel, se usa el de ejemplo para que la web nunca se rompa
+  const paginasSanity = (r.paginas ?? []).map(({ cuerpo, ...p }: any) => normalizarPagina(p, aHtml(cuerpo)));
+  const slugsSanity = new Set(paginasSanity.map((p) => p.slug));
+  const paginasLocales = (datos.paginas ?? [])
+    .filter((p) => !slugsSanity.has(p.slug))
+    .map(({ cuerpo, ...p }) => normalizarPagina(p, parrafosAHtml(cuerpo)));
   return {
     ...datos,
     esEjemplo: false,
@@ -268,7 +271,7 @@ async function desdeSanity(): Promise<Contenido> {
       entradas: r.entradas.map(({ cuerpo, ...e }: any) => normalizar(e, aHtml(cuerpo))),
     },
     secciones: (r.secciones ?? []).map((x: any) => ({ orden: x.orden ?? 1, lugar: x.lugar ?? 'antes-contacto', titulo: x.titulo ?? '', html: aHtml(x.contenido) })),
-    paginas: (r.paginas ?? []).map(({ cuerpo, ...p }: any) => normalizarPagina(p, aHtml(cuerpo))),
+    paginas: [...paginasSanity, ...paginasLocales],
     enlaces: normalizarEnlaces(r.enlaces),
   } as Contenido;
 }

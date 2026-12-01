@@ -19,7 +19,7 @@ Este repositorio es la base unificada del curso (`COMM0006` / `IFCT029PO`): inte
 
 ## 1. Mapa del proyecto
 
-- `web/src/lib/contenido.ts`: **única puerta de entrada al contenido**. Lee de Sanity cuando existe `SANITY_PROJECT_ID` y usa `web/src/data/negocio.json` como respaldo local. Ningún componente ni página `.astro` debe consultar a Sanity directamente.
+- `web/src/lib/contenido.ts`: **única puerta de entrada al contenido**. Lee de Sanity cuando existe `PUBLIC_SANITY_PROJECT_ID` y usa `web/src/data/negocio.json` como respaldo local. Ningún componente ni página `.astro` debe consultar a Sanity directamente. Las funciones serverless de Netlify usan `SANITY_PROJECT_ID` y `SANITY_DATASET` sin prefijo público.
 - `web/src/data/negocio.json`: datos de ejemplo y fuente de tipos TypeScript (`Contenido`).
 - `web/src/layouts/BaseLayout.astro`: cabecera HTML, SEO/Open Graph, variables CSS de color (`--principal`, `--oscuro`, `--suave`), `data-estilo` y carga condicional de `Consentimiento.astro`.
 - `web/src/styles/`: `global.css` (base y estilo `clasico`), `moderno.css` (`[data-estilo="moderno"]`) y `editorial.css` (`[data-estilo="editorial"]`).

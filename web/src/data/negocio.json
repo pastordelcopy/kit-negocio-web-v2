@@ -228,6 +228,44 @@
                 },
     "paginas":  [
                     {
+                        "slug": "historias-escondidas",
+                        "titulo": "Historias Escondidas",
+                        "tipo": "landing",
+                        "subtitulo": "Investigamos el pasado de tu organización y lo convertimos en una historia audiovisual de ficción basada en hechos documentados.",
+                        "imagen": "/brand/copy-rural-campos.jpg",
+                        "alt": "Ilustración de campos y árboles hecha a mano en una tinta, parte de la identidad de Copy Rural.",
+                        "mostrar": true,
+                        "mostrarEnMenu": true,
+                        "orden": 1,
+                        "textoMenu": "Historias Escondidas",
+                        "mostrarContacto": true,
+                        "textoBotonContacto": "Hablemos de tu historia",
+                        "mostrarNewsletter": false,
+                        "seoTitulo": "Historias Escondidas | Copy Rural",
+                        "seoDescripcion": "Una investigación histórica se convierte en un relato audiovisual de ficción, basado en hechos documentados y creado para organizaciones.",
+                        "noindex": false,
+                        "faqs": [
+                            {
+                                "pregunta": "¿Es un documental?",
+                                "respuesta": "No. Es un relato de ficción construido a partir de hechos documentados. La pieza indica con claridad que es una recreación."
+                            },
+                            {
+                                "pregunta": "¿Qué incluye el proyecto?",
+                                "respuesta": "Una investigación acotada, un guion aprobado, una pieza audiovisual breve y un dossier breve de fuentes. La pieza se prepara en formatos 16:9 y 9:16, con narración, música y subtítulos en español."
+                            },
+                            {
+                                "pregunta": "¿Cómo se define el alcance?",
+                                "respuesta": "Antes de empezar se acuerdan el episodio que se investigará, los formatos, los usos, el calendario y el presupuesto."
+                            }
+                        ],
+                        "cuerpo": [
+                            "En un hotel, una bodega, un museo o una empresa, los archivos, los objetos y los lugares pueden guardar un episodio capaz de contar mucho más que una fecha. Historias Escondidas parte de una investigación documental para encontrarlo.",
+                            "Con los hechos documentados como base, escribimos un guion de ficción que puede incluir personajes y diálogos recreados. Revisas y apruebas el guion antes de producir la pieza.",
+                            "El resultado es un audiovisual breve en formatos 16:9 y 9:16, con narración, música y subtítulos en español. La entrega incluye el guion aprobado, un dossier breve de fuentes y una indicación clara de que se trata de una recreación.",
+                            "Está pensado para organizaciones que quieren contar sus orígenes, patrimonio o la historia de un producto de una forma narrativa. El episodio, el calendario, los usos y el presupuesto se concretan en cada propuesta."
+                        ]
+                    },
+                    {
                         "slug":  "quienes-somos",
                         "titulo":  "Quiénes somos",
                         "tipo":  "pagina",

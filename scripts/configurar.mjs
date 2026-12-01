@@ -93,7 +93,13 @@ const rutaStudio = escribirEnv('studio', {
   SANITY_STUDIO_DATASET: dataset,
   SANITY_STUDIO_HOST: panel,
 });
-const rutaWeb = escribirEnv('web', { SANITY_PROJECT_ID: id, SANITY_DATASET: dataset });
+const rutaWeb = escribirEnv('web', {
+  PUBLIC_SANITY_PROJECT_ID: id,
+  PUBLIC_SANITY_DATASET: dataset,
+  // Las funciones de Netlify (por ejemplo, reservas) consumen estas variables sin prefijo PUBLIC_.
+  SANITY_PROJECT_ID: id,
+  SANITY_DATASET: dataset,
+});
 
 console.log(`\n✔ Escrito: ${rutaStudio.replace(raiz, '').replace(/^[\\/]/, '')}`);
 console.log(`✔ Escrito: ${rutaWeb.replace(raiz, '').replace(/^[\\/]/, '')}`);

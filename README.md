@@ -60,7 +60,7 @@ kit-negocio/
 └── netlify.toml
 ```
 
-Sanity decide qué contenido hay; Astro decide cómo se presenta. Los componentes solo leen de `lib/contenido.ts`. Si `SANITY_PROJECT_ID` está definido, la web lee de Sanity; si no, usa `negocio.json`.
+Sanity decide qué contenido hay; Astro decide cómo se presenta. Los componentes solo leen de `lib/contenido.ts`. Si `PUBLIC_SANITY_PROJECT_ID` está definido, la web lee de Sanity; si no, usa `negocio.json`.
 
 ## Comandos
 
@@ -82,7 +82,7 @@ Requiere Node 22.12 o superior.
 
 ## Variables de entorno
 
-Las lista y explica `web/.env.example` (web) y `studio/.env.example` (panel). En Netlify: `SANITY_PROJECT_ID`, `SANITY_DATASET`, `SITE_URL` y, según los módulos opcionales que actives, `BREVO_API_KEY` / `BREVO_LIST_ID` / `BREVO_DOI_TEMPLATE_ID` (newsletter), `APPS_SCRIPT_URL` / `APPS_SCRIPT_TOKEN` (consulta por WhatsApp + hoja), `RESERVAS_SCRIPT_URL` / `RESERVAS_SCRIPT_TOKEN` (reservas con Google Calendar), `META_CAPI_TOKEN` (Meta CAPI) e `INDEXNOW_KEY` (IndexNow). Las claves van solo en Netlify, nunca en el código ni en el panel. Tras cambiar una variable hay que volver a desplegar.
+Las lista y explica `web/.env.example` (web) y `studio/.env.example` (panel). En Netlify, la web estática de Astro necesita `PUBLIC_SANITY_PROJECT_ID`, `PUBLIC_SANITY_DATASET` y `SITE_URL`; las funciones serverless que consultan Sanity usan `SANITY_PROJECT_ID` y `SANITY_DATASET`. Añade también, según los módulos opcionales que actives, `BREVO_API_KEY` / `BREVO_LIST_ID` / `BREVO_DOI_TEMPLATE_ID` (newsletter), `APPS_SCRIPT_URL` / `APPS_SCRIPT_TOKEN` (consulta por WhatsApp + hoja), `RESERVAS_SCRIPT_URL` / `RESERVAS_SCRIPT_TOKEN` (reservas con Google Calendar), `META_CAPI_TOKEN` (Meta CAPI) e `INDEXNOW_KEY` (IndexNow). Las claves van solo en Netlify, nunca en el código ni en el panel. Tras cambiar una variable hay que volver a desplegar.
 
 ## Pendiente de comprobar
 

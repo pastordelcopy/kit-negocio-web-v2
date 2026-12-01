@@ -40,6 +40,13 @@
 - No publicar reseñas, precios, cifras, certificaciones ni casos de clientes sin evidencia verificable.
 ## Identidad visual y contacto
 
+### Actualización del arranque · 2026-12-01
+
+- **Preferencia visual declarada:** tomar como referencia la web propia `https://www.copyrural.com/`.
+- **Cambio de oferta declarado:** la landing de servicios del proyecto se llamará **Historias Escondidas**, en lugar de **Gestión de Contenidos**.
+- **Fuente revisada:** `https://copyrural.com/gestion-contenidos/`, consultada el 2026-12-01. Se usó como referencia de estructura y tono visual, no se trasladaron testimonios ni afirmaciones de la oferta anterior.
+- **Aplicación local:** página `/historias-escondidas/`, con contacto por formulario como opción inicial ya configurada en el kit; falta confirmar la CTA definitiva y la zona de servicio.
+
 - **Nombre comercial:** Copy Rural. El nuevo producto del proyecto es Historias Escondidas.
 - **Paleta declarada en el manual de branding:** verde `#2C7A4D`; tierra `#865E52`; salvia `#AAAF9A`; CTA dorado `#FFB33F`; texto `#444037`.
 - **Tipografías declaradas:** Playlist Script para títulos; Sansation Bold para subtítulos; Sansation para texto. Los archivos de fuente no vienen en el PDF; la web usa alternativas del sistema mientras no estén disponibles localmente.

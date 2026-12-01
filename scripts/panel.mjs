@@ -24,9 +24,7 @@ if (mayor < 22 || (mayor === 22 && menor < 12)) {
 // Lee studio/.env (líneas CLAVE=valor; las que empiezan por # se ignoran)
 function leerEnv() {
   const ruta = join(studio, '.env');
-  if (!existsSync(ruta)) {
-    salir('Falta el archivo studio/.env.\nCópialo desde studio/.env.example (sin «.example») y rellena SANITY_STUDIO_PROJECT_ID.');
-  }
+  if (!existsSync(ruta)) return {};
   const env = {};
   for (const linea of readFileSync(ruta, 'utf8').split(/\r?\n/)) {
     const m = linea.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
@@ -36,6 +34,9 @@ function leerEnv() {
 }
 
 const env = leerEnv();
+env.SANITY_STUDIO_PROJECT_ID ||= process.env.SANITY_STUDIO_PROJECT_ID || (orden === 'publicar' ? '1srp8zxl' : '');
+env.SANITY_STUDIO_DATASET ||= process.env.SANITY_STUDIO_DATASET || 'production';
+env.SANITY_STUDIO_HOST ||= process.env.SANITY_STUDIO_HOST || (orden === 'publicar' ? 'copyrural' : '');
 if (!/^[a-z0-9]{8,}$/.test(env.SANITY_STUDIO_PROJECT_ID ?? '')) {
   salir('SANITY_STUDIO_PROJECT_ID de studio/.env está vacío o no es válido.\nLo encuentras en https://www.sanity.io/manage, dentro de tu proyecto.');
 }
@@ -74,7 +75,7 @@ if (orden === 'semilla') {
   if (!/^[a-z0-9-]+$/.test(env.SANITY_STUDIO_HOST ?? '')) {
     salir('Falta SANITY_STUDIO_HOST en studio/.env.\nEs el nombre de tu panel (solo minúsculas, números y guiones): tu dirección será https://<nombre>.sanity.studio');
   }
-  sanity(['deploy']);
+  sanity(['deploy', '--url', env.SANITY_STUDIO_HOST, '--yes']);
   console.log('\n✔ Panel publicado.');
 } else {
   salir('Uso: node scripts/panel.mjs semilla [--reemplazar]  |  node scripts/panel.mjs publicar');

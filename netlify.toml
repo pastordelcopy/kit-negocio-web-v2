@@ -9,8 +9,10 @@
   NODE_VERSION = "22"
 
 # Botón «Deploy to Netlify»: etiquetas de los campos que Netlify pide al desplegar.
-# Solo texto de ayuda, sin valores. Enlace con SANITY_DATASET ya relleno:
-# https://app.netlify.com/start/deploy?repository=https://github.com/desdequeteperdi/kit-negocio-web#SANITY_DATASET=production
+# Solo texto de ayuda, sin valores. Enlace con dataset ya relleno:
+# https://app.netlify.com/start/deploy?repository=https://github.com/desdequeteperdi/kit-negocio-web#PUBLIC_SANITY_DATASET=production
 [template.environment]
-  SANITY_PROJECT_ID = "Tu Project ID de Sanity (lo ves en sanity.io/manage, dentro de tu proyecto)"
-  SANITY_DATASET = "Escribe production"
+  PUBLIC_SANITY_PROJECT_ID = "Tu Project ID de Sanity (lo ves en sanity.io/manage, dentro de tu proyecto)"
+  PUBLIC_SANITY_DATASET = "Escribe production"
+  SANITY_PROJECT_ID = "Tu Project ID de Sanity (también lo usan las funciones serverless)"
+  SANITY_DATASET = "Escribe production (también lo usan las funciones serverless)"
