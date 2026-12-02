@@ -13,6 +13,7 @@ const apartados: Record<string, string> = {
   portada: 'Portada',
   sobre: 'Quiénes somos',
   resenas: 'Reseñas y perfiles verificados',
+  landingCopyRural: 'Portada · Historias Escondidas',
   contacto: 'Contacto',
   buscadores: 'Google, IA y buscadores',
   legal: 'Datos legales',
@@ -173,6 +174,7 @@ export default defineConfig({
                   .items([
                     itemUnico(S, 'negocio'),
                     itemUnico(S, 'portada'),
+                    itemUnico(S, 'landingCopyRural'),
                     itemUnico(S, 'sobre'),
                     itemUnico(S, 'resenas'),
                     S.divider(),

@@ -1,6 +1,6 @@
 import { defineField, defineType } from 'sanity';
 
-export const singletons = ['negocio', 'portada', 'sobre', 'resenas', 'contacto', 'buscadores', 'legal', 'blogAjustes', 'newsletter', 'consultaWhatsapp', 'reservas', 'catalogoAjustes', 'enlaces'];
+export const singletons = ['negocio', 'portada', 'sobre', 'resenas', 'landingCopyRural', 'contacto', 'buscadores', 'legal', 'blogAjustes', 'newsletter', 'consultaWhatsapp', 'reservas', 'catalogoAjustes', 'enlaces'];
 
 const RUTAS_RESERVADAS = new Set(['blog', 'catalogo', 'condiciones', 'aviso-legal', 'privacidad', 'gracias', 'newsletter-gracias', 'newsletter-error', 'enlaces', '404']);
 
@@ -730,4 +730,135 @@ const enlaces = defineType({
   preview: { prepare: () => ({ title: 'Página /enlaces (Link in bio)' }) },
 });
 
-export const schemaTypes = [negocio, portada, sobre, resenas, contacto, buscadores, legal, blogAjustes, newsletter, consultaWhatsapp, reservas, catalogoAjustes, servicio, pregunta, entrada, categoria, producto, seccion, pagina, enlaces, bloqueImagen, bloqueGaleria, bloqueHtml];
+const landingCopyRural = defineType({
+  name: 'landingCopyRural', title: 'Portada · Historias Escondidas', type: 'document',
+  groups: [
+    { name: 'navegacion', title: 'Navegación' },
+    { name: 'portada', title: 'Portada' },
+    { name: 'clientes', title: 'Logos de clientes' },
+    { name: 'servicios', title: 'Servicios' },
+    { name: 'proceso', title: 'Proceso' },
+    { name: 'historia', title: 'Nuestra historia' },
+    { name: 'testimonios', title: 'Testimonios' },
+    { name: 'blog', title: 'Blog' },
+    { name: 'contacto', title: 'Contacto' },
+    { name: 'faq', title: 'Preguntas frecuentes' },
+    { name: 'pie', title: 'Pie de página' },
+  ],
+  fields: [
+    defineField({
+      name: 'logo', title: 'Logotipo', type: 'image', group: 'navegacion',
+      options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()], validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'navegacion', title: 'Enlaces del menú', type: 'array', group: 'navegacion',
+      description: 'Puedes usar anclas de esta página, por ejemplo #contacto, o enlaces completos https://.',
+      of: [{
+        type: 'object', name: 'enlacePortada', title: 'Enlace del menú',
+        fields: [
+          texto('etiqueta', 'Texto del enlace', { validation: (r) => r.required() }),
+          defineField({ name: 'url', title: 'Destino', type: 'string', validation: (r) => r.required().custom((v) => /^(#|\/|https:\/\/)/.test(v ?? '') ? true : 'Usa #ancla, /ruta o una dirección https://') }),
+          interruptor('externo', 'Abrir en una pestaña nueva', false),
+        ],
+        preview: { select: { title: 'etiqueta', subtitle: 'url' } },
+      }],
+    }),
+    texto('botonMenu', 'Texto del botón del menú', { group: 'navegacion' }),
+    texto('urlBotonMenu', 'Destino del botón del menú', { group: 'navegacion' }),
+
+    texto('tituloWeb', 'Título de la pestaña del navegador', { group: 'portada' }),
+    parrafo('descripcionSeo', 'Descripción para buscadores y redes', { group: 'portada' }),
+    texto('etiquetaHero', 'Frase breve sobre el titular', { group: 'portada' }),
+    texto('tituloHero', 'Titular principal', { group: 'portada', validation: (r) => r.required() }),
+    parrafo('textoHero', 'Presentación', { group: 'portada' }),
+    texto('botonHero', 'Texto del botón principal', { group: 'portada' }),
+    texto('urlBotonHero', 'Destino del botón principal', { group: 'portada' }),
+    texto('textoVideo', 'Texto que aparece en el espacio del vídeo', { group: 'portada' }),
+    defineField({
+      name: 'fondoHero', title: 'Imagen de fondo de portada', type: 'image', group: 'portada',
+      options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()],
+    }),
+
+    texto('tituloClientes', 'Título del bloque de clientes', { group: 'clientes' }),
+    defineField({
+      name: 'clientes', title: 'Logos de clientes', type: 'array', group: 'clientes',
+      of: [{
+        type: 'object', name: 'clienteLogo', title: 'Logo de cliente',
+        fields: [
+          texto('nombre', 'Nombre del cliente', { validation: (r) => r.required() }),
+          defineField({ name: 'imagen', title: 'Logotipo', type: 'image', options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()] }),
+        ],
+        preview: { select: { title: 'nombre', media: 'imagen' } },
+      }],
+    }),
+
+    texto('tituloServicios', 'Título del bloque de servicios', { group: 'servicios' }),
+    defineField({
+      name: 'servicios', title: 'Tarjetas de servicio', type: 'array', group: 'servicios',
+      of: [{
+        type: 'object', name: 'servicioLanding', title: 'Servicio',
+        fields: [
+          texto('ancla', 'Ancla interna (sin #)', { description: 'Conecta el enlace del menú con esta tarjeta.' }),
+          texto('titulo', 'Nombre del servicio', { validation: (r) => r.required() }),
+          parrafo('texto', 'Descripción'),
+          defineField({ name: 'imagen', title: 'Imagen', type: 'image', options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()] }),
+          texto('textoBoton', 'Texto del botón'),
+          texto('urlBoton', 'Destino del botón'),
+          interruptor('externo', 'Abrir el enlace en una pestaña nueva', false),
+        ],
+        preview: { select: { title: 'titulo', subtitle: 'urlBoton', media: 'imagen' } },
+      }],
+    }),
+
+    texto('tituloProceso', 'Título del proceso', { group: 'proceso' }),
+    parrafo('introduccionProceso', 'Introducción del proceso', { group: 'proceso' }),
+    defineField({
+      name: 'pasos', title: 'Pasos', type: 'array', group: 'proceso',
+      of: [{ type: 'object', name: 'pasoLanding', title: 'Paso', fields: [texto('titulo', 'Nombre del paso', { validation: (r) => r.required() }), parrafo('texto', 'Descripción')] }],
+    }),
+
+    texto('tituloHistoria', 'Título de la historia', { group: 'historia' }),
+    defineField({ name: 'parrafosHistoria', title: 'Párrafos', type: 'array', group: 'historia', of: [{ type: 'text', rows: 3 }] }),
+    defineField({
+      name: 'imagenHistoria', title: 'Foto de Carlos', type: 'image', group: 'historia',
+      options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()],
+    }),
+
+    texto('tituloTestimonios', 'Título de testimonios', { group: 'testimonios' }),
+    defineField({
+      name: 'testimonios', title: 'Testimonios', type: 'array', group: 'testimonios',
+      of: [{ type: 'object', name: 'testimonioLanding', title: 'Testimonio', fields: [parrafo('cita', 'Texto de la cita', { validation: (r) => r.required() }), texto('autor', 'Nombre', { validation: (r) => r.required() }), texto('detalle', 'Organización o actividad')] }],
+    }),
+
+    texto('tituloBlog', 'Título del bloque del blog', { group: 'blog' }),
+    parrafo('textoBlog', 'Texto del bloque del blog', { group: 'blog' }),
+    texto('botonBlog', 'Texto del botón del blog', { group: 'blog' }),
+    texto('urlBlog', 'Enlace al blog', { group: 'blog' }),
+    interruptor('externoBlog', 'Abrir el enlace del blog en otra pestaña', true, { group: 'blog' }),
+
+    texto('tituloContacto', 'Título de contacto', { group: 'contacto' }),
+    parrafo('textoContacto', 'Introducción del formulario', { group: 'contacto' }),
+    texto('emailContacto', 'Correo que recibirá las consultas', { group: 'contacto' }),
+    texto('placeholderNombre', 'Ayuda del campo Nombre', { group: 'contacto' }),
+    texto('placeholderOrganizacion', 'Ayuda del campo Organización', { group: 'contacto' }),
+    texto('placeholderEmail', 'Ayuda del campo Email', { group: 'contacto' }),
+    texto('placeholderMensaje', 'Ayuda del campo Mensaje', { group: 'contacto' }),
+    texto('textoPrivacidad', 'Texto antes del enlace de privacidad', { group: 'contacto' }),
+    texto('textoEnlacePrivacidad', 'Texto del enlace de privacidad', { group: 'contacto' }),
+    texto('urlPrivacidad', 'Enlace a la política de privacidad', { group: 'contacto' }),
+    texto('botonContacto', 'Texto del botón del formulario', { group: 'contacto' }),
+
+    texto('tituloFaq', 'Título de preguntas frecuentes', { group: 'faq' }),
+    defineField({
+      name: 'preguntas', title: 'Preguntas y respuestas', type: 'array', group: 'faq',
+      of: [{ type: 'object', name: 'preguntaLanding', title: 'Pregunta', fields: [texto('pregunta', 'Pregunta', { validation: (r) => r.required() }), parrafo('respuesta', 'Respuesta', { validation: (r) => r.required() })] }],
+    }),
+
+    texto('emailPie', 'Correo del pie de página', { group: 'pie' }),
+    defineField({ name: 'enlacesLegales', title: 'Enlaces legales', type: 'array', group: 'pie', of: [{ type: 'object', name: 'enlaceLegalLanding', title: 'Enlace legal', fields: [texto('etiqueta', 'Texto', { validation: (r) => r.required() }), texto('url', 'Destino', { validation: (r) => r.required() })] }] }),
+    defineField({ name: 'redesSociales', title: 'Redes sociales', type: 'array', group: 'pie', of: [{ type: 'object', name: 'redLanding', title: 'Red social', fields: [texto('etiqueta', 'Nombre', { validation: (r) => r.required() }), texto('url', 'Enlace', { validation: (r) => r.required() })] }] }),
+  ],
+  preview: { select: { title: 'tituloHero' }, prepare: ({ title }) => ({ title: title || 'Portada · Historias Escondidas' }) },
+});
+
+export const schemaTypes = [negocio, portada, sobre, resenas, landingCopyRural, contacto, buscadores, legal, blogAjustes, newsletter, consultaWhatsapp, reservas, catalogoAjustes, servicio, pregunta, entrada, categoria, producto, seccion, pagina, enlaces, bloqueImagen, bloqueGaleria, bloqueHtml];

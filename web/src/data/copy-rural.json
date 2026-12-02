@@ -1,0 +1,109 @@
+{
+  "titulo": "Copy Rural · Historias Escondidas",
+  "descripcionSeo": "Historias Escondidas de Copy Rural: relatos audiovisuales de ficción basados en hechos documentados para organizaciones con una historia que contar.",
+  "logo": { "url": "/copy-rural/copy-rural.png", "alt": "Copy Rural" },
+  "fondoHero": "/copy-rural/hero-bg.jpg",
+  "navegacion": [
+    { "etiqueta": "Servicios", "url": "#servicios" },
+    { "etiqueta": "Historias Escondidas", "url": "#historias-escondidas" },
+    { "etiqueta": "Proceso", "url": "#proceso" },
+    { "etiqueta": "Nuestra historia", "url": "#nuestra-historia" },
+    { "etiqueta": "Blog", "url": "https://copyrural.com/blog/", "externo": true }
+  ],
+  "botonNavegacion": { "etiqueta": "Hablemos", "url": "#contacto" },
+  "hero": {
+    "etiqueta": "Historias Escondidas · Ficción basada en hechos documentados",
+    "titulo": "El pasado de tu organización esconde una gran historia",
+    "texto": "Convierto un lugar, una persona, un producto o una tradición de tu historia en una pieza audiovisual que emociona, diferencia tu marca y conecta con tus clientes.",
+    "boton": { "etiqueta": "Cuéntame más", "url": "#contacto" },
+    "textoVideo": "Vídeo de Historias Escondidas"
+  },
+  "tituloClientes": "Han confiado en Copy Rural",
+  "clientes": [
+    { "nombre": "Gobierno de Aragón", "archivo": "gobierno-de-aragon.png", "url": "/copy-rural/gobierno-de-aragon.png", "alt": "Gobierno de Aragón" },
+    { "nombre": "Palladium Hotel Group", "archivo": "palladium-hotel-group.png", "url": "/copy-rural/palladium-hotel-group.png", "alt": "Palladium Hotel Group" },
+    { "nombre": "Almenas del Cid", "archivo": "almenas-del-cid.png", "url": "/copy-rural/almenas-del-cid.png", "alt": "Almenas del Cid" },
+    { "nombre": "Gymkana Digital Turística", "archivo": "gymkana-digital-turistica.png", "url": "/copy-rural/gymkana-digital-turistica.png", "alt": "Gymkana Digital Turística" },
+    { "nombre": "The Planners", "archivo": "the-planners.png", "url": "/copy-rural/the-planners.png", "alt": "The Planners" },
+    { "nombre": "La Venta", "archivo": "la-venta.png", "url": "/copy-rural/la-venta.png", "alt": "La Venta" },
+    { "nombre": "Lagar Los Pilones", "archivo": "lagar-los-pilones.png", "url": "/copy-rural/lagar-los-pilones.png", "alt": "Lagar Los Pilones" }
+  ],
+  "tituloServicios": "Quieres ofrecer una experiencia distinta, pero no sabes cómo",
+  "servicios": [
+    {
+      "id": "historias-escondidas", "titulo": "Historias Escondidas",
+      "texto": "Una pieza audiovisual breve de ficción, basada en hechos documentados, que recrea un episodio del pasado de tu organización: un lugar, un edificio, una persona, un producto o una tradición.",
+      "archivo": "ruinas-historicas-entre-vegetacion.jpg", "imagen": "/copy-rural/ruinas-historicas-entre-vegetacion.jpg", "alt": "Ruinas históricas entre vegetación",
+      "boton": { "etiqueta": "Pedir información", "url": "#contacto" }
+    },
+    {
+      "id": "gymkanas-digitales-turisticas", "titulo": "Gymkanas Digitales Turísticas",
+      "texto": "Una historia como hilo conductor de una experiencia en un municipio: el visitante recorre el lugar, resuelve enigmas y descubre su patrimonio mientras juega.",
+      "archivo": "muros-de-un-monasterio-en-ruinas.jpg", "imagen": "/copy-rural/muros-de-un-monasterio-en-ruinas.jpg", "alt": "Muros de un monasterio en ruinas",
+      "boton": { "etiqueta": "Ver gymkanas", "url": "https://gymkanaturistica.com/", "externo": true }
+    }
+  ],
+  "proceso": {
+    "titulo": "Cómo trabajamos tu historia", "introduccion": "Un proceso claro, con tu aprobación antes de producir.",
+    "pasos": [
+      { "titulo": "Conversación", "texto": "Qué quieres conseguir, a quién te diriges y dónde usarás la pieza." },
+      { "titulo": "Investigación", "texto": "Localizo fuentes y elijo el episodio del pasado con más fuerza narrativa." },
+      { "titulo": "Guion", "texto": "Escribo la historia y la revisas y apruebas antes de pasar a imagen." },
+      { "titulo": "Producción y entrega", "texto": "Recreación audiovisual, revisión final y entrega de la pieza y su documentación." }
+    ]
+  },
+  "historia": {
+    "titulo": "Historia de Copy Rural",
+    "parrafos": [
+      "Hola, soy Carlos Rubio, el Pastor del Copy, contador de historias y conseguidor de sueños.",
+      "Los sueños de quienes apuestan por conservar el restaurante o la pastelería de sus abuelos. Los de una pareja que quiere empezar su negocio en un pueblo. Los de quienes buscan la satisfacción de sus clientes por encima de todo.",
+      "Y lo hago con la ayuda de las palabras."
+    ],
+    "archivo": "carlos-rubio-junto-a-un-mojon-de-piedra.jpg", "imagen": "/copy-rural/carlos-rubio-junto-a-un-mojon-de-piedra.jpg", "alt": "Carlos Rubio junto a un mojón de piedra"
+  },
+  "testimonios": {
+    "titulo": "Lo que dicen quienes ya han confiado",
+    "lista": [
+      { "cita": "“Espléndido trabajo, Carlos.”", "autor": "Isabel Garrido", "detalle": "La Venta Casa Rural" },
+      { "cita": "“Me transmites energía y optimismo, y hablamos el mismo idioma.”", "autor": "Marisa Fernández", "detalle": "Casa Rural Arenaria" },
+      { "cita": "“Te hace pensar en qué clientes quieres y te centra en tu objetivo.”", "autor": "Silvia Arruga", "detalle": "Indumentaria Tradicional Aragonesa" }
+    ]
+  },
+  "blog": {
+    "titulo": "Una mirada al pasado para viajar al futuro",
+    "texto": "Descubre en el blog «Costumbres y Tradiciones Perdidas» anécdotas y tradiciones de España contadas por sus protagonistas.",
+    "boton": { "etiqueta": "Ir al blog", "url": "https://copyrural.com/blog/", "externo": true }
+  },
+  "contacto": {
+    "titulo": "¿Qué historia esconde tu organización?",
+    "texto": "Cuéntame en pocas líneas qué quieres conseguir y te explico cómo podría ser tu Historia Escondida. Sin compromiso.",
+    "email": "hola@copyrural.com",
+    "nombrePlaceholder": "Nombre", "organizacionPlaceholder": "Organización", "emailPlaceholder": "Email",
+    "mensajePlaceholder": "¿Qué lugar, persona, producto o tradición de tu pasado crees que merece una historia?",
+    "textoPrivacidad": "Acepto las", "textoEnlacePrivacidad": "políticas de privacidad", "urlPrivacidad": "https://copyrural.com/politica-de-privacidad/",
+    "boton": "Pedir información"
+  },
+  "faq": {
+    "titulo": "Preguntas frecuentes",
+    "lista": [
+      { "pregunta": "¿Es un documental?", "respuesta": "No. Es un relato de ficción ambientado en el pasado y construido a partir de hechos documentados. La pieza identifica claramente que se trata de una recreación." },
+      { "pregunta": "¿Qué puede convertirse en una historia?", "respuesta": "Un edificio, una persona, un producto, un documento, un acontecimiento, una tradición u otro recurso del pasado de la organización, siempre que exista base documental suficiente." },
+      { "pregunta": "¿Qué incluye el proyecto?", "respuesta": "Una pieza audiovisual, el guion aprobado, un dossier breve de fuentes y una indicación final sobre la naturaleza ficticia y recreada de la pieza. El alcance se concreta en cada propuesta." },
+      { "pregunta": "¿Cuánto dura y cuánto cuesta?", "respuesta": "La duración, el calendario, los formatos, las revisiones, los usos y el precio se definen según la investigación y el alcance acordado. No hay una tarifa única publicada." }
+    ]
+  },
+  "pie": {
+    "email": "hola@copyrural.com",
+    "legales": [
+      { "etiqueta": "Aviso Legal", "url": "https://copyrural.com/aviso-legal/" },
+      { "etiqueta": "Cookies", "url": "https://copyrural.com/politica-de-cookies/" },
+      { "etiqueta": "Privacidad", "url": "https://copyrural.com/politica-de-privacidad/" },
+      { "etiqueta": "Contratación", "url": "https://copyrural.com/condiciones-generales-de-contratacion/" }
+    ],
+    "redes": [
+      { "etiqueta": "YouTube", "url": "https://www.youtube.com/@copyrural" },
+      { "etiqueta": "Instagram", "url": "https://www.instagram.com/carlos_rubio_copyrural/" },
+      { "etiqueta": "LinkedIn", "url": "https://www.linkedin.com/company/copy-rural/" }
+    ]
+  }
+}

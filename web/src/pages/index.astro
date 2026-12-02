@@ -1,33 +1,106 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
-import About from '../components/About.astro';
-import Resenas from '../components/Resenas.astro';
-import LatestPosts from '../components/LatestPosts.astro';
-import FAQ from '../components/FAQ.astro';
-import Secciones from '../components/Secciones.astro';
-import UltimosProductos from '../components/UltimosProductos.astro';
-import Newsletter from '../components/Newsletter.astro';
-import Reservas from '../components/Reservas.astro';
-import ConsultaWhatsapp from '../components/ConsultaWhatsapp.astro';
-import Contact from '../components/Contact.astro';
-import DatosEstructurados from '../components/DatosEstructurados.astro';
+import { getLandingCopyRural } from '../lib/contenido';
+import '../styles/copy-rural.css';
+
+const c = await getLandingCopyRural();
+const externos = (external?: boolean) => external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
-<BaseLayout>
-  <DatosEstructurados slot="head" />
-  <Hero />
-  <Services />
-  <Secciones lugar="despues-servicios" />
-  <UltimosProductos />
-  <About />
-  <Resenas />
-  <Secciones lugar="despues-sobre" />
-  <LatestPosts />
-  <FAQ />
-  <Secciones lugar="antes-contacto" />
-  <Newsletter />
-  <Reservas />
-  <ConsultaWhatsapp />
-  <Contact />
-</BaseLayout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{c.titulo}</title>
+    <meta name="description" content={c.descripcionSeo} />
+    <link rel="canonical" href={new URL('/', Astro.site).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Copy Rural" />
+    <meta property="og:title" content={c.titulo} />
+    <meta property="og:description" content={c.descripcionSeo} />
+    <meta property="og:image" content={new URL(c.servicios[0].imagen, Astro.site).href} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body style={`--hero-bg: url("${c.fondoHero}")`}>
+    <header><div class="wrap"><nav>
+      <a href="#inicio"><img src={c.logo.url} alt={c.logo.alt} /></a>
+      <ul>{c.navegacion.map((link) => <li><a href={link.url} {...externos(link.externo)}>{link.etiqueta}</a></li>)}</ul>
+      <a class="btn" href={c.botonNavegacion.url}>{c.botonNavegacion.etiqueta}</a>
+    </nav></div></header>
+
+    <main>
+      <section class="hero" id="inicio"><div class="wrap g">
+        <div><span class="tag">{c.hero.etiqueta}</span>
+          <h1>{c.hero.titulo}</h1>
+          <p>{c.hero.texto}</p>
+          <a class="btn" href={c.hero.boton.url} style="margin-top:14px">{c.hero.boton.etiqueta}</a>
+        </div>
+        <div class="vid" role="img" aria-label="Espacio para el vídeo de Historias Escondidas"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#3a2a05"><path d="M6 4l14 8-14 8z" /></svg></span>{c.hero.textoVideo}</div>
+      </div></section>
+
+      <section class="grey logos"><div class="wrap"><h2 style="text-align:center;margin:0 0 20px">{c.tituloClientes}</h2>
+        <div class="lg">{c.clientes.map((cliente) => <img src={cliente.url} alt={cliente.alt} loading="lazy" />)}</div>
+      </div></section>
+
+      <section class="center" id="servicios"><div class="wrap">
+        <h2 style="margin:0 auto 26px">{c.tituloServicios}</h2>
+        <div class="cards2">{c.servicios.map((servicio) => <article class="pc" id={servicio.id}>
+          <img src={servicio.imagen} alt={servicio.alt} loading="lazy" />
+          <div><h3>{servicio.titulo}</h3><p>{servicio.texto}</p><a class="btn" href={servicio.boton.url} {...externos(servicio.boton.externo)}>{servicio.boton.etiqueta}</a></div>
+        </article>)}</div>
+      </div></section>
+
+      <section class="grey center" id="proceso"><div class="wrap">
+        <h2>{c.proceso.titulo}</h2><p class="lead">{c.proceso.introduccion}</p>
+        <div class="steps">{c.proceso.pasos.map((paso, i) => <div class="st"><i>{i + 1}</i><h3>{paso.titulo}</h3><p>{paso.texto}</p></div>)}</div>
+      </div></section>
+
+      <section id="nuestra-historia"><div class="wrap two">
+        <div><h2>{c.historia.titulo}</h2>{c.historia.parrafos.map((parrafo) => <p>{parrafo}</p>)}</div>
+        <div class="frame"><img src={c.historia.imagen} alt={c.historia.alt} loading="lazy" /></div>
+      </div></section>
+
+      <section class="grey center"><div class="wrap">
+        <h2>{c.testimonios.titulo}</h2><p class="lead"></p>
+        <div class="cards">{c.testimonios.lista.map((testimonio) => <blockquote><p>{testimonio.cita}</p><b>{testimonio.autor}</b><small>{testimonio.detalle}</small></blockquote>)}</div>
+      </div></section>
+
+      <section class="band" id="blog"><div class="wrap"><h2>{c.blog.titulo}</h2>
+        <p>{c.blog.texto}</p><a class="btn" href={c.blog.boton.url} {...externos(c.blog.boton.externo)}>{c.blog.boton.etiqueta}</a>
+      </div></section>
+
+      <section id="contacto"><div class="wrap cf center"><div class="stripe"></div>
+        <h2>{c.contacto.titulo}</h2><p>{c.contacto.texto}</p>
+        <form onsubmit="return go(event)" data-email={c.contacto.email}>
+          <input type="text" id="n" placeholder={c.contacto.nombrePlaceholder} required />
+          <input type="text" id="o" placeholder={c.contacto.organizacionPlaceholder} />
+          <input type="email" id="e" placeholder={c.contacto.emailPlaceholder} required />
+          <textarea id="m" rows="4" placeholder={c.contacto.mensajePlaceholder}></textarea>
+          <label><input type="checkbox" required /><span>{c.contacto.textoPrivacidad} <a href={c.contacto.urlPrivacidad} target="_blank" rel="noopener noreferrer">{c.contacto.textoEnlacePrivacidad}</a></span></label>
+          <button class="btn" type="submit">{c.contacto.boton}</button>
+        </form>
+      </div></section>
+
+      <section class="grey" id="faq"><div class="wrap" style="max-width:760px"><h2 class="center">{c.faq.titulo}</h2>
+        {c.faq.lista.map((item) => <details><summary>{item.pregunta}</summary><p>{item.respuesta}</p></details>)}
+      </div></section>
+    </main>
+
+    <footer><div class="ft"><div class="wrap">
+      <a href={`mailto:${c.pie.email}`}>✉ {c.pie.email}</a>
+      <div>{c.pie.legales.map((link) => <a href={link.url} target="_blank" rel="noopener noreferrer">{link.etiqueta}</a>)}</div>
+      <div>{c.pie.redes.map((link, i) => <a href={link.url} target="_blank" rel="noopener noreferrer" style={i === c.pie.redes.length - 1 ? 'margin:0' : undefined}>{link.etiqueta}</a>)}</div>
+    </div></div></footer>
+
+    <script is:inline>
+      function go(ev) {
+        ev.preventDefault();
+        var g = function (id) { return document.getElementById(id).value; };
+        var email = ev.currentTarget.dataset.email;
+        location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Información sobre Historias Escondidas') + '&body=' + encodeURIComponent('Hola Carlos, quiero información sobre Historias Escondidas.\nNombre: ' + g('n') + '\nOrganización: ' + g('o') + '\nEmail: ' + g('e') + '\n\n' + g('m'));
+        return false;
+      }
+    </script>
+  </body>
+</html>

@@ -3,6 +3,7 @@
 // si no, usa el archivo local src/data/negocio.json (datos de ejemplo).
 import { sanityClient } from 'sanity:client';
 import datos from '../data/negocio.json';
+import copyRuralLocal from '../data/copy-rural.json';
 import { optimizada } from './imagenes';
 import { aHtml, parrafosAHtml } from './texto';
 
@@ -303,6 +304,81 @@ export async function getContenido(): Promise<Contenido> {
     }
     throw error;
   }
+}
+
+// La portada de Historias Escondidas conserva su HTML original, pero consulta texto e imágenes en Sanity.
+export async function getLandingCopyRural() {
+  try {
+    const r = await sanityClient.fetch(`*[_id == "landingCopyRural"][0]{
+      "logo": logo{alt, "url": asset->url}, "fondoHero": fondoHero{alt, "url": asset->url},
+      navegacion[]{etiqueta, url, externo}, botonMenu{etiqueta, url},
+      tituloWeb, descripcionSeo, etiquetaHero, tituloHero, textoHero, botonHero, urlBotonHero, textoVideo,
+      tituloClientes, clientes[]{nombre, "alt": imagen.alt, "url": imagen.asset->url},
+      tituloServicios, servicios[]{ancla, titulo, texto, "alt": imagen.alt, "url": imagen.asset->url, textoBoton, urlBoton, externo},
+      tituloProceso, introduccionProceso, pasos[]{titulo, texto},
+      tituloHistoria, parrafosHistoria, "imagenHistoria": imagenHistoria{alt, "url": asset->url},
+      tituloTestimonios, testimonios[]{cita, autor, detalle},
+      tituloBlog, textoBlog, botonBlog, urlBlog, externoBlog,
+      tituloContacto, textoContacto, emailContacto, placeholderNombre, placeholderOrganizacion, placeholderEmail, placeholderMensaje, textoPrivacidad, textoEnlacePrivacidad, urlPrivacidad, botonContacto,
+      tituloFaq, preguntas[]{pregunta, respuesta}, emailPie, enlacesLegales[]{etiqueta, url}, redesSociales[]{etiqueta, url}
+    }`);
+    if (r) {
+      const img = (sanityImage: any, localImage: any) => ({ ...localImage, ...(sanityImage?.url ? { url: sanityImage.url } : {}), alt: sanityImage?.alt || localImage?.alt || '' });
+      return {
+        ...copyRuralLocal,
+        titulo: r.tituloWeb ?? copyRuralLocal.titulo,
+        descripcionSeo: r.descripcionSeo ?? copyRuralLocal.descripcionSeo,
+        logo: img(r.logo, copyRuralLocal.logo),
+        fondoHero: r.fondoHero?.url ?? copyRuralLocal.fondoHero,
+        navegacion: r.navegacion ?? copyRuralLocal.navegacion,
+        botonNavegacion: r.botonMenu ?? copyRuralLocal.botonNavegacion,
+        hero: {
+          ...copyRuralLocal.hero,
+          etiqueta: r.etiquetaHero ?? copyRuralLocal.hero.etiqueta,
+          titulo: r.tituloHero ?? copyRuralLocal.hero.titulo,
+          texto: r.textoHero ?? copyRuralLocal.hero.texto,
+          boton: { etiqueta: r.botonHero ?? copyRuralLocal.hero.boton.etiqueta, url: r.urlBotonHero ?? copyRuralLocal.hero.boton.url },
+          textoVideo: r.textoVideo ?? copyRuralLocal.hero.textoVideo,
+        },
+        tituloClientes: r.tituloClientes ?? copyRuralLocal.tituloClientes,
+        clientes: (r.clientes ?? copyRuralLocal.clientes).map((x: any, i: number) => ({ ...copyRuralLocal.clientes[i], ...x, url: x.url ?? copyRuralLocal.clientes[i]?.url, alt: x.alt || x.nombre || '' })),
+        tituloServicios: r.tituloServicios ?? copyRuralLocal.tituloServicios,
+        servicios: (r.servicios ?? copyRuralLocal.servicios).map((x: any, i: number) => ({
+          ...copyRuralLocal.servicios[i], ...x,
+          imagen: x.url ?? copyRuralLocal.servicios[i]?.imagen,
+          alt: x.alt || x.titulo || '',
+          boton: { etiqueta: x.textoBoton ?? copyRuralLocal.servicios[i]?.boton.etiqueta, url: x.urlBoton ?? copyRuralLocal.servicios[i]?.boton.url, externo: x.externo ?? copyRuralLocal.servicios[i]?.boton.externo },
+        })),
+        proceso: { titulo: r.tituloProceso ?? copyRuralLocal.proceso.titulo, introduccion: r.introduccionProceso ?? copyRuralLocal.proceso.introduccion, pasos: r.pasos ?? copyRuralLocal.proceso.pasos },
+        historia: {
+          titulo: r.tituloHistoria ?? copyRuralLocal.historia.titulo,
+          parrafos: r.parrafosHistoria ?? copyRuralLocal.historia.parrafos,
+          imagen: r.imagenHistoria?.url ?? copyRuralLocal.historia.imagen,
+          alt: r.imagenHistoria?.alt ?? copyRuralLocal.historia.alt,
+        },
+        testimonios: { titulo: r.tituloTestimonios ?? copyRuralLocal.testimonios.titulo, lista: r.testimonios ?? copyRuralLocal.testimonios.lista },
+        blog: { titulo: r.tituloBlog ?? copyRuralLocal.blog.titulo, texto: r.textoBlog ?? copyRuralLocal.blog.texto, boton: { etiqueta: r.botonBlog ?? copyRuralLocal.blog.boton.etiqueta, url: r.urlBlog ?? copyRuralLocal.blog.boton.url, externo: r.externoBlog ?? copyRuralLocal.blog.boton.externo } },
+        contacto: {
+          titulo: r.tituloContacto ?? copyRuralLocal.contacto.titulo,
+          texto: r.textoContacto ?? copyRuralLocal.contacto.texto,
+          email: r.emailContacto ?? copyRuralLocal.contacto.email,
+          nombrePlaceholder: r.placeholderNombre ?? copyRuralLocal.contacto.nombrePlaceholder,
+          organizacionPlaceholder: r.placeholderOrganizacion ?? copyRuralLocal.contacto.organizacionPlaceholder,
+          emailPlaceholder: r.placeholderEmail ?? copyRuralLocal.contacto.emailPlaceholder,
+          mensajePlaceholder: r.placeholderMensaje ?? copyRuralLocal.contacto.mensajePlaceholder,
+          textoPrivacidad: r.textoPrivacidad ?? copyRuralLocal.contacto.textoPrivacidad,
+          textoEnlacePrivacidad: r.textoEnlacePrivacidad ?? copyRuralLocal.contacto.textoEnlacePrivacidad,
+          urlPrivacidad: r.urlPrivacidad ?? copyRuralLocal.contacto.urlPrivacidad,
+          boton: r.botonContacto ?? copyRuralLocal.contacto.boton,
+        },
+        faq: { titulo: r.tituloFaq ?? copyRuralLocal.faq.titulo, lista: r.preguntas ?? copyRuralLocal.faq.lista },
+        pie: { email: r.emailPie ?? copyRuralLocal.pie.email, legales: r.enlacesLegales ?? copyRuralLocal.pie.legales, redes: r.redesSociales ?? copyRuralLocal.pie.redes },
+      };
+    }
+  } catch (error) {
+    if (import.meta.env.DEV) console.warn('[Copy Rural] Se usa la portada local porque Sanity no está disponible.', error);
+  }
+  return copyRuralLocal;
 }
 
 // Entradas del blog, de la más reciente a la más antigua.
