@@ -12,9 +12,9 @@
   ],
   "botonNavegacion": { "etiqueta": "Hablemos", "url": "#contacto" },
   "hero": {
-    "etiqueta": "Historias Escondidas · Ficción basada en hechos documentados",
-    "titulo": "El pasado de tu organización esconde una gran historia",
-    "texto": "Convierto un lugar, una persona, un producto o una tradición de tu historia en una pieza audiovisual que emociona, diferencia tu marca y conecta con tus clientes.",
+    "etiqueta": "",
+    "titulo": "Convierte tu pasado en una historia que nadie pueda copiar.",
+    "texto": "Recreamos un episodio real y documentado de tu trayectoria en un relato audiovisual que emociona, enriquece la experiencia de tus clientes y te diferencia.",
     "boton": { "etiqueta": "Cuéntame más", "url": "#contacto" },
     "textoVideo": "Vídeo de Historias Escondidas"
   },

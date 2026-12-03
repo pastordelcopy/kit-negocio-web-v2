@@ -14,7 +14,7 @@ const externos = (external?: boolean) => external ? { target: '_blank', rel: 'no
     <meta name="description" content={c.descripcionSeo} />
     <link rel="canonical" href={new URL('/', Astro.site).href} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Copy Rural" />
+    <meta property="og:site_name" content={c.titulo} />
     <meta property="og:title" content={c.titulo} />
     <meta property="og:description" content={c.descripcionSeo} />
     <meta property="og:image" content={new URL(c.servicios[0].imagen, Astro.site).href} />
@@ -31,12 +31,12 @@ const externos = (external?: boolean) => external ? { target: '_blank', rel: 'no
 
     <main>
       <section class="hero" id="inicio"><div class="wrap g">
-        <div><span class="tag">{c.hero.etiqueta}</span>
+        <div>{c.hero.etiqueta && <span class="tag">{c.hero.etiqueta}</span>}
           <h1>{c.hero.titulo}</h1>
           <p>{c.hero.texto}</p>
           <a class="btn" href={c.hero.boton.url} style="margin-top:14px">{c.hero.boton.etiqueta}</a>
         </div>
-        <div class="vid" role="img" aria-label="Espacio para el vídeo de Historias Escondidas"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#3a2a05"><path d="M6 4l14 8-14 8z" /></svg></span>{c.hero.textoVideo}</div>
+        <div class="vid" role="img" aria-label={c.hero.textoVideo}><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#3a2a05"><path d="M6 4l14 8-14 8z" /></svg></span>{c.hero.textoVideo}</div>
       </div></section>
 
       <section class="grey logos"><div class="wrap"><h2 style="text-align:center;margin:0 0 20px">{c.tituloClientes}</h2>
@@ -72,7 +72,7 @@ const externos = (external?: boolean) => external ? { target: '_blank', rel: 'no
 
       <section id="contacto"><div class="wrap cf center"><div class="stripe"></div>
         <h2>{c.contacto.titulo}</h2><p>{c.contacto.texto}</p>
-        <form onsubmit="return go(event)" data-email={c.contacto.email}>
+        <form onsubmit="return go(event)" data-email={c.contacto.email} data-asunto={c.contacto.titulo} data-introduccion={c.contacto.texto} data-etiqueta-nombre={c.contacto.nombrePlaceholder} data-etiqueta-organizacion={c.contacto.organizacionPlaceholder} data-etiqueta-email={c.contacto.emailPlaceholder}>
           <input type="text" id="n" placeholder={c.contacto.nombrePlaceholder} required />
           <input type="text" id="o" placeholder={c.contacto.organizacionPlaceholder} />
           <input type="email" id="e" placeholder={c.contacto.emailPlaceholder} required />
@@ -98,7 +98,8 @@ const externos = (external?: boolean) => external ? { target: '_blank', rel: 'no
         ev.preventDefault();
         var g = function (id) { return document.getElementById(id).value; };
         var email = ev.currentTarget.dataset.email;
-        location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Información sobre Historias Escondidas') + '&body=' + encodeURIComponent('Hola Carlos, quiero información sobre Historias Escondidas.\nNombre: ' + g('n') + '\nOrganización: ' + g('o') + '\nEmail: ' + g('e') + '\n\n' + g('m'));
+        var d = ev.currentTarget.dataset;
+        location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(d.asunto) + '&body=' + encodeURIComponent(d.introduccion + '\n\n' + d.etiquetaNombre + ': ' + g('n') + '\n' + d.etiquetaOrganizacion + ': ' + g('o') + '\n' + d.etiquetaEmail + ': ' + g('e') + '\n\n' + g('m'));
         return false;
       }
     </script>
