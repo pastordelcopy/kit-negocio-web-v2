@@ -44,12 +44,12 @@
     }
   ],
   "proceso": {
-    "titulo": "Cómo trabajamos tu historia", "introduccion": "Un proceso claro, con tu aprobación antes de producir.",
+    "titulo": "Cómo trabajamos tu historia", "introduccion": "De la memoria de un lugar a una experiencia que merece ser contada y vivida.",
     "pasos": [
-      { "titulo": "Conversación", "texto": "Qué quieres conseguir, a quién te diriges y dónde usarás la pieza." },
-      { "titulo": "Investigación", "texto": "Localizo fuentes y elijo el episodio del pasado con más fuerza narrativa." },
-      { "titulo": "Guion", "texto": "Escribo la historia y la revisas y apruebas antes de pasar a imagen." },
-      { "titulo": "Producción y entrega", "texto": "Recreación audiovisual, revisión final y entrega de la pieza y su documentación." }
+      { "titulo": "Escuchamos", "texto": "Conocemos el lugar, su patrimonio y lo que quieres que descubra o sienta tu público." },
+      { "titulo": "Investigamos", "texto": "Reunimos la información disponible y encontramos el hilo narrativo que puede dar sentido a la experiencia." },
+      { "titulo": "Damos forma al relato", "texto": "Convertimos la historia en un guion audiovisual o en una aventura con recorrido y enigmas. Revisas la propuesta antes de producirla." },
+      { "titulo": "Creamos la experiencia", "texto": "Producimos la pieza o la gymkana según el formato acordado y te entregamos el resultado con sus materiales." }
     ]
   },
   "historia": {

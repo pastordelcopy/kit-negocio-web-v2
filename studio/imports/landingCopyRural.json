@@ -196,31 +196,31 @@
     }
   ],
   "tituloProceso": "Cómo trabajamos tu historia",
-  "introduccionProceso": "Un proceso claro, con tu aprobación antes de producir.",
+  "introduccionProceso": "De la memoria de un lugar a una experiencia que merece ser contada y vivida.",
   "pasos": [
     {
       "_type": "pasoLanding",
       "_key": "paso01",
-      "titulo": "Conversación",
-      "texto": "Qué quieres conseguir, a quién te diriges y dónde usarás la pieza."
+      "titulo": "Escuchamos",
+      "texto": "Conocemos el lugar, su patrimonio y lo que quieres que descubra o sienta tu público."
     },
     {
       "_type": "pasoLanding",
       "_key": "paso02",
-      "titulo": "Investigación",
-      "texto": "Localizo fuentes y elijo el episodio del pasado con más fuerza narrativa."
+      "titulo": "Investigamos",
+      "texto": "Reunimos la información disponible y encontramos el hilo narrativo que puede dar sentido a la experiencia."
     },
     {
       "_type": "pasoLanding",
       "_key": "paso03",
-      "titulo": "Guion",
-      "texto": "Escribo la historia y la revisas y apruebas antes de pasar a imagen."
+      "titulo": "Damos forma al relato",
+      "texto": "Convertimos la historia en un guion audiovisual o en una aventura con recorrido y enigmas. Revisas la propuesta antes de producirla."
     },
     {
       "_type": "pasoLanding",
       "_key": "paso04",
-      "titulo": "Producción y entrega",
-      "texto": "Recreación audiovisual, revisión final y entrega de la pieza y su documentación."
+      "titulo": "Creamos la experiencia",
+      "texto": "Producimos la pieza o la gymkana según el formato acordado y te entregamos el resultado con sus materiales."
     }
   ],
   "tituloHistoria": "Historia de Copy Rural",
