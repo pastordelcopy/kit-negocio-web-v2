@@ -43,6 +43,16 @@
       "boton": { "etiqueta": "Ver gymkanas", "url": "https://gymkanaturistica.com/", "externo": true }
     }
   ],
+  "aplicaciones": {
+    "titulo": "Cuándo utilizar Historias Escondidas",
+    "introduccion": "La pieza puede integrarse en distintos momentos de la relación entre una organización y su público.",
+    "usos": [
+      { "titulo": "Antes de la visita, estancia, compra o evento", "texto": "Despierta curiosidad, presenta un lugar, explica el origen de un producto o promociona una experiencia o acontecimiento." },
+      { "titulo": "Durante la experiencia", "texto": "Complementa una visita, una estancia, una cata, una exposición o una actividad turística con historias que ayuden a descubrir el pasado." },
+      { "titulo": "Después de la experiencia", "texto": "Mantiene el contacto, comparte nuevas historias, presenta otras propuestas y prolonga la relación con el público." },
+      { "titulo": "En la comunicación habitual", "texto": "Presenta la organización, explica sus valores, da a conocer sus productos y recursos, y complementa campañas y acciones de comunicación." }
+    ]
+  },
   "proceso": {
     "titulo": "Cómo trabajamos tu historia", "introduccion": "De la memoria de un lugar a una experiencia que merece ser contada y vivida.",
     "pasos": [

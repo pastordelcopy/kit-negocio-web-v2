@@ -1,11 +1,13 @@
-// Genera studio/semilla.ndjson con el contenido de ejemplo (web/src/data/negocio.json)
-// para cargarlo en Sanity:  cd studio && npx sanity dataset import semilla.ndjson production --replace
+// Genera studio/semilla.ndjson con negocio.json y la portada especial de Historias Escondidas.
+// Para cargarlo en Sanity:  cd studio && npx sanity dataset import semilla.ndjson production --replace
 import { readFileSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 
 const d = JSON.parse(readFileSync(new URL('../web/src/data/negocio.json', import.meta.url)));
 const docs = [];
 const unico = (tipo, campos) => docs.push({ _id: tipo, _type: tipo, ...campos });
+const landingCopyRural = JSON.parse(readFileSync(new URL('../studio/imports/landingCopyRural.json', import.meta.url)));
+docs.push(landingCopyRural);
 
 unico('negocio', d.negocio);
 const { imagen, ...portada } = d.portada; // la imagen de ejemplo es un SVG local: se sube desde el panel

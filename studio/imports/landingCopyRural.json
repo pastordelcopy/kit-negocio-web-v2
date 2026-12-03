@@ -195,6 +195,34 @@
       "externo": true
     }
   ],
+  "tituloUsos": "Cuándo utilizar Historias Escondidas",
+  "introduccionUsos": "La pieza puede integrarse en distintos momentos de la relación entre una organización y su público.",
+  "usos": [
+    {
+      "_type": "usoLanding",
+      "_key": "uso01",
+      "titulo": "Antes de la visita, estancia, compra o evento",
+      "texto": "Despierta curiosidad, presenta un lugar, explica el origen de un producto o promociona una experiencia o acontecimiento."
+    },
+    {
+      "_type": "usoLanding",
+      "_key": "uso02",
+      "titulo": "Durante la experiencia",
+      "texto": "Complementa una visita, una estancia, una cata, una exposición o una actividad turística con historias que ayuden a descubrir el pasado."
+    },
+    {
+      "_type": "usoLanding",
+      "_key": "uso03",
+      "titulo": "Después de la experiencia",
+      "texto": "Mantiene el contacto, comparte nuevas historias, presenta otras propuestas y prolonga la relación con el público."
+    },
+    {
+      "_type": "usoLanding",
+      "_key": "uso04",
+      "titulo": "En la comunicación habitual",
+      "texto": "Presenta la organización, explica sus valores, da a conocer sus productos y recursos, y complementa campañas y acciones de comunicación."
+    }
+  ],
   "tituloProceso": "Cómo trabajamos tu historia",
   "introduccionProceso": "De la memoria de un lugar a una experiencia que merece ser contada y vivida.",
   "pasos": [

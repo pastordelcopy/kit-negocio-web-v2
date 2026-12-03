@@ -51,6 +51,14 @@ const externos = (external?: boolean) => external ? { target: '_blank', rel: 'no
         </article>)}</div>
       </div></section>
 
+      <section class="grey center" id="aplicaciones"><div class="wrap">
+        <h2>{c.aplicaciones.titulo}</h2>
+        <p class="lead">{c.aplicaciones.introduccion}</p>
+        <div class="steps">{c.aplicaciones.usos.map((uso, i) => <article class="st">
+          <i>{i + 1}</i><h3>{uso.titulo}</h3><p>{uso.texto}</p>
+        </article>)}</div>
+      </div></section>
+
       <section class="grey center" id="proceso"><div class="wrap">
         <h2>{c.proceso.titulo}</h2><p class="lead">{c.proceso.introduccion}</p>
         <div class="steps">{c.proceso.pasos.map((paso, i) => <div class="st"><i>{i + 1}</i><h3>{paso.titulo}</h3><p>{paso.texto}</p></div>)}</div>

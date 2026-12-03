@@ -14,7 +14,7 @@ El menú de la izquierda está organizado en **cuatro grupos** para que encuentr
 1. **1. Mi negocio y portada**
    - **Datos del negocio:** nombre, descripción, **tipo de actividad** (para Google), contacto, horario, **redes sociales** (Instagram, YouTube, TikTok, Facebook y otra; las vacías no se muestran y las demás salen en el pie), colores y **estilo de la web** (Clásico, Moderno o Editorial).
    - **Portada:** titular, presentación, botón e imagen principal.
-   - **Portada · Historias Escondidas:** portada de Copy Rural organizada por secciones: navegación, portada, logos de clientes, servicios, proceso, historia, testimonios, blog, contacto, preguntas frecuentes y pie de página. Los textos, botones y enlaces están en campos con nombre; las imágenes se cambian desde cada campo de imagen.
+   - **Portada · Historias Escondidas:** portada de Copy Rural organizada por secciones: navegación, portada, logos de clientes, servicios, usos del servicio, proceso, historia, testimonios, blog, contacto, preguntas frecuentes y pie de página. En **Usos de Historias Escondidas** puedes editar, añadir y ordenar los cuatro momentos de uso.
    - **Quiénes somos:** presentación y puntos destacados.
    - **Reseñas y perfiles verificados** *(opcional, apagado por defecto)*: sellos hacia tus perfiles públicos de reseñas (Google Maps, ProvenExpert, Trustpilot, LinkedIn, Doctoralia, Habitissimo…), enlace para que te dejen una reseña y tarjetas con tus mejores reseñas reales verificables.
    - **Servicios** y **Secciones extra de la portada** (listas donde puedes añadir, ordenar o quitar elementos).

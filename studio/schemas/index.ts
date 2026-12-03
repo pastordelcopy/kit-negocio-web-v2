@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity';
+import { defineArrayMember, defineField, defineType } from 'sanity';
 
 export const singletons = ['negocio', 'portada', 'sobre', 'resenas', 'landingCopyRural', 'contacto', 'buscadores', 'legal', 'blogAjustes', 'newsletter', 'consultaWhatsapp', 'reservas', 'catalogoAjustes', 'enlaces'];
 
@@ -737,6 +737,7 @@ const landingCopyRural = defineType({
     { name: 'portada', title: 'Portada' },
     { name: 'clientes', title: 'Logos de clientes' },
     { name: 'servicios', title: 'Servicios' },
+    { name: 'aplicaciones', title: 'Usos de Historias Escondidas' },
     { name: 'proceso', title: 'Proceso' },
     { name: 'historia', title: 'Nuestra historia' },
     { name: 'testimonios', title: 'Testimonios' },
@@ -808,6 +809,21 @@ const landingCopyRural = defineType({
         ],
         preview: { select: { title: 'titulo', subtitle: 'urlBoton', media: 'imagen' } },
       }],
+    }),
+
+    texto('tituloUsos', 'Título del bloque de usos', { group: 'aplicaciones' }),
+    parrafo('introduccionUsos', 'Introducción del bloque de usos', { group: 'aplicaciones' }),
+    defineField({
+      name: 'usos', title: 'Momentos para utilizar la pieza', type: 'array', group: 'aplicaciones',
+      description: 'Edita, añade o reordena los momentos en los que la organización puede utilizar Historias Escondidas.',
+      of: [defineArrayMember({
+        type: 'object', name: 'usoLanding', title: 'Uso del servicio',
+        fields: [
+          texto('titulo', 'Momento de uso', { validation: (r) => r.required() }),
+          parrafo('texto', 'Descripción', { validation: (r) => r.required() }),
+        ],
+        preview: { select: { title: 'titulo', subtitle: 'texto' } },
+      })],
     }),
 
     texto('tituloProceso', 'Título del proceso', { group: 'proceso' }),

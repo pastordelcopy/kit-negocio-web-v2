@@ -315,6 +315,7 @@ export async function getLandingCopyRural() {
       tituloWeb, descripcionSeo, etiquetaHero, tituloHero, textoHero, botonHero, urlBotonHero, textoVideo,
       tituloClientes, clientes[]{nombre, "alt": imagen.alt, "url": imagen.asset->url},
       tituloServicios, servicios[]{ancla, titulo, texto, "alt": imagen.alt, "url": imagen.asset->url, textoBoton, urlBoton, externo},
+      tituloUsos, introduccionUsos, usos[]{_key, titulo, texto},
       tituloProceso, introduccionProceso, pasos[]{titulo, texto},
       tituloHistoria, parrafosHistoria, "imagenHistoria": imagenHistoria{alt, "url": asset->url},
       tituloTestimonios, testimonios[]{cita, autor, detalle},
@@ -349,6 +350,11 @@ export async function getLandingCopyRural() {
           alt: x.alt || x.titulo || '',
           boton: { etiqueta: x.textoBoton ?? copyRuralLocal.servicios[i]?.boton.etiqueta, url: x.urlBoton ?? copyRuralLocal.servicios[i]?.boton.url, externo: x.externo ?? copyRuralLocal.servicios[i]?.boton.externo },
         })),
+        aplicaciones: {
+          titulo: r.tituloUsos ?? copyRuralLocal.aplicaciones.titulo,
+          introduccion: r.introduccionUsos ?? copyRuralLocal.aplicaciones.introduccion,
+          usos: r.usos ?? copyRuralLocal.aplicaciones.usos,
+        },
         proceso: { titulo: r.tituloProceso ?? copyRuralLocal.proceso.titulo, introduccion: r.introduccionProceso ?? copyRuralLocal.proceso.introduccion, pasos: r.pasos ?? copyRuralLocal.proceso.pasos },
         historia: {
           titulo: r.tituloHistoria ?? copyRuralLocal.historia.titulo,
