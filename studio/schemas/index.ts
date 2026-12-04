@@ -776,6 +776,22 @@ const landingCopyRural = defineType({
     texto('urlBotonHero', 'Destino del botón principal', { group: 'portada' }),
     texto('textoVideo', 'Texto que aparece en el espacio del vídeo', { group: 'portada' }),
     defineField({
+      name: 'urlVideoHero', title: 'Vídeo de la HERO (YouTube o Vimeo)', type: 'string', group: 'portada',
+      description: 'Abre View draft si estás viendo la versión publicada. Pega el enlace normal para compartir de YouTube o Vimeo. El vídeo se reproduce junto al titular; no subas el archivo a Sanity.',
+      validation: (rule) => rule.custom((value) => {
+        if (!value) return true;
+        try {
+          const url = new URL(value);
+          const host = url.hostname.toLowerCase();
+          const youtube = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(host);
+          const vimeo = ['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(host);
+          return url.protocol === 'https:' && (youtube || vimeo) ? true : 'Pega un enlace https:// válido de YouTube o Vimeo.';
+        } catch {
+          return 'Pega un enlace válido de YouTube o Vimeo.';
+        }
+      }),
+    }),
+    defineField({
       name: 'fondoHero', title: 'Imagen de fondo de portada', type: 'image', group: 'portada',
       options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()],
     }),

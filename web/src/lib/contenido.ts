@@ -312,7 +312,7 @@ export async function getLandingCopyRural() {
     const r = await sanityClient.fetch(`*[_id == "landingCopyRural"][0]{
       "logo": logo{alt, "url": asset->url}, "fondoHero": fondoHero{alt, "url": asset->url},
       navegacion[]{etiqueta, url, externo}, botonMenu{etiqueta, url},
-      tituloWeb, descripcionSeo, etiquetaHero, tituloHero, textoHero, botonHero, urlBotonHero, textoVideo,
+      tituloWeb, descripcionSeo, etiquetaHero, tituloHero, textoHero, botonHero, urlBotonHero, textoVideo, urlVideoHero,
       tituloClientes, clientes[]{nombre, "alt": imagen.alt, "url": imagen.asset->url},
       tituloServicios, servicios[]{ancla, titulo, texto, "alt": imagen.alt, "url": imagen.asset->url, textoBoton, urlBoton, externo},
       tituloUsos, introduccionUsos, usos[]{_key, titulo, texto},
@@ -340,6 +340,7 @@ export async function getLandingCopyRural() {
           texto: r.textoHero ?? copyRuralLocal.hero.texto,
           boton: { etiqueta: r.botonHero ?? copyRuralLocal.hero.boton.etiqueta, url: r.urlBotonHero ?? copyRuralLocal.hero.boton.url },
           textoVideo: r.textoVideo ?? copyRuralLocal.hero.textoVideo,
+          videoUrl: r.urlVideoHero ?? copyRuralLocal.hero.videoUrl,
         },
         tituloClientes: r.tituloClientes ?? copyRuralLocal.tituloClientes,
         clientes: (r.clientes ?? copyRuralLocal.clientes).map((x: any, i: number) => ({ ...copyRuralLocal.clientes[i], ...x, url: x.url ?? copyRuralLocal.clientes[i]?.url, alt: x.alt || x.nombre || '' })),

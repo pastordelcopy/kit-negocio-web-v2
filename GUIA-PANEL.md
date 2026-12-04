@@ -36,6 +36,10 @@ El menú de la izquierda está organizado en **cuatro grupos** para que encuentr
 
 ## Cambiar una imagen
 
+### Vídeo en la HERO de Historias Escondidas
+
+En **Portada · Historias Escondidas**, dentro del grupo **Portada**, pulsa **View draft** si estás viendo la versión publicada. Pega una URL normal de YouTube o Vimeo en **Vídeo de la HERO**. Al publicar, se reproducirá junto al titular. El campo admite enlaces `https://`; no subas el archivo de vídeo a Sanity.
+
 1. Abre el bloque (por ejemplo, Portada).
 2. Arrastra la foto al campo **Imagen** o pulsa para elegirla.
 3. Rellena **Descripción de la imagen**: sirve para personas que usan lector de pantalla y para Google. La web la usa como texto alternativo.

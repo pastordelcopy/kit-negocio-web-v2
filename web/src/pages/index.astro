@@ -4,6 +4,26 @@ import '../styles/copy-rural.css';
 
 const c = await getLandingCopyRural();
 const externos = (external?: boolean) => external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const videoUrl = c.hero.videoUrl;
+let videoEmbedUrl = '';
+if (videoUrl) {
+  try {
+    const url = new URL(videoUrl);
+    const host = url.hostname.toLowerCase();
+    if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(host)) {
+      const id = url.searchParams.get('v') || url.pathname.match(/^\/(?:embed|shorts)\/([\w-]+)/)?.[1];
+      if (id) videoEmbedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`;
+    } else if (host === 'youtu.be') {
+      const id = url.pathname.split('/').filter(Boolean)[0];
+      if (id) videoEmbedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`;
+    } else if (['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(host)) {
+      const id = url.pathname.split('/').filter(Boolean).findLast((segment) => /^\d+$/.test(segment));
+      if (id) videoEmbedUrl = `https://player.vimeo.com/video/${id}`;
+    }
+  } catch {
+    videoEmbedUrl = '';
+  }
+}
 ---
 <!doctype html>
 <html lang="es">
@@ -36,7 +56,11 @@ const externos = (external?: boolean) => external ? { target: '_blank', rel: 'no
           <p>{c.hero.texto}</p>
           <a class="btn" href={c.hero.boton.url} style="margin-top:14px">{c.hero.boton.etiqueta}</a>
         </div>
-        <div class="vid" role="img" aria-label={c.hero.textoVideo}><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#3a2a05"><path d="M6 4l14 8-14 8z" /></svg></span>{c.hero.textoVideo}</div>
+        <div class={`vid${videoEmbedUrl ? ' vid-reproductor' : ''}`}>
+          {videoEmbedUrl
+            ? <iframe src={videoEmbedUrl} title={c.hero.textoVideo} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            : <><span aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="#3a2a05"><path d="M6 4l14 8-14 8z" /></svg></span>{c.hero.textoVideo}</>}
+        </div>
       </div></section>
 
       <section class="grey logos"><div class="wrap"><h2 style="text-align:center;margin:0 0 20px">{c.tituloClientes}</h2>
