@@ -617,6 +617,7 @@ const pagina = defineType({
   name: 'pagina', title: 'Página o landing de campaña', type: 'document',
   groups: [
     { name: 'contenido', title: '1. Contenido', default: true },
+    { name: 'landingHistorias', title: 'Landing · Historias Escondidas' },
     { name: 'navegacion', title: '2. Menú y captación' },
     { name: 'seo', title: '3. Google e IA' },
   ],
@@ -650,6 +651,62 @@ const pagina = defineType({
       options: { hotspot: true, accept: FORMATOS_IMAGEN },
       description: 'En landings de campaña aparece junto al titular (JPG, PNG o WebP).',
       fields: [altImagen()],
+    }),
+    defineField({
+      name: 'landingHistorias', title: 'Secciones de Historias Escondidas', type: 'object', group: 'landingHistorias',
+      description: 'Contenido de la landing /historias-escondidas. Sube aquí las imágenes y edita los textos de cada sección.',
+      hidden: ({ document }) => document?.slug?.current !== 'historias-escondidas',
+      fields: [
+        url('videoUrl', 'Enlace del vídeo de YouTube', 'El botón sobre la foto principal abrirá este vídeo en una pestaña nueva.'),
+        texto('tituloHero', 'Título principal de la landing', { initialValue: 'Convierte tu pasado en una historia que nadie pueda copiar' }),
+        textoConFormato('textoHero', 'Texto del hero', { description: 'Presentación junto al titular. Usa 1 o 2 párrafos.' }),
+        texto('tituloEjemplos', 'Título del bloque de imágenes', { initialValue: 'Historias escondidas' }),
+        defineField({
+          name: 'ejemplos', title: 'Tres imágenes de historias', type: 'array', options: { layout: 'grid' },
+          description: 'Cada imagen lleva debajo un texto breve, de unas tres líneas.',
+          validation: (r) => r.length(3).error('Añade tres ejemplos para completar este bloque.'),
+          of: [defineArrayMember({
+            name: 'ejemploHistoria', type: 'object', title: 'Historia',
+            fields: [
+              defineField({ name: 'imagen', title: 'Imagen', type: 'image', options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()] }),
+              textoConFormato('texto', 'Texto bajo la imagen'),
+            ],
+            preview: { select: { title: 'texto.0.children.0.text', media: 'imagen' }, prepare: ({ title, media }) => ({ title: title || 'Ejemplo de historia', media }) },
+          })],
+        }),
+        texto('tituloProceso', 'Título del proceso', { initialValue: 'Cómo creamos tus historias escondidas' }),
+        defineField({
+          name: 'pasos', title: 'Tres pasos de trabajo', type: 'array',
+          validation: (r) => r.length(3).error('Añade los tres pasos del proceso.'),
+          of: [defineArrayMember({
+            name: 'pasoHistoria', type: 'object', title: 'Paso',
+            fields: [texto('titulo', 'Título del paso', { validation: (r) => r.required() }), textoConFormato('texto', 'Descripción del paso')],
+            preview: { select: { title: 'titulo', subtitle: 'texto.0.children.0.text' } },
+          })],
+        }),
+        texto('tituloAudiencias', 'Título del bloque de clientes', { initialValue: 'Una historia para cada organización' }),
+        defineField({
+          name: 'audiencias', title: 'Seis tipos de organización', type: 'array', options: { layout: 'grid' },
+          description: 'Añade una imagen, una descripción y un texto breve para cada tipo de cliente.',
+          validation: (r) => r.length(6).error('Completa los seis espacios de imagen y texto.'),
+          of: [defineArrayMember({
+            name: 'tipoOrganizacion', type: 'object', title: 'Tipo de organización',
+            fields: [
+              texto('titulo', 'Tipo de organización', { validation: (r) => r.required() }),
+              defineField({ name: 'imagen', title: 'Imagen', type: 'image', options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()] }),
+              textoConFormato('texto', 'Texto breve'),
+            ],
+            preview: { select: { title: 'titulo', subtitle: 'texto.0.children.0.text', media: 'imagen' } },
+          })],
+        }),
+        texto('tituloCta', 'Título de la llamada a la acción'),
+        textoConFormato('textoCta', 'Texto de la llamada a la acción'),
+        texto('botonCta', 'Texto del botón de la llamada a la acción', { initialValue: 'Cuéntanos tu idea' }),
+        texto('tituloExito', 'Título del bloque de éxito'),
+        textoConFormato('textoExito', 'Texto del bloque de éxito'),
+        texto('tituloFracaso', 'Título del bloque de inacción'),
+        textoConFormato('textoFracaso', 'Texto del bloque de inacción'),
+      ],
     }),
     textoLibre('cuerpo', 'Contenido de la página', { group: 'contenido' }),
     defineField({
@@ -788,8 +845,14 @@ const landingCopyRural = defineType({
         preview: { select: { title: 'etiqueta', subtitle: 'url' } },
       }],
     }),
-    texto('botonMenu', 'Texto del botón del menú', { group: 'navegacion' }),
-    texto('urlBotonMenu', 'Destino del botón del menú', { group: 'navegacion' }),
+    defineField({
+      name: 'botonMenu', title: 'Botón del menú', type: 'object', group: 'navegacion',
+      fields: [texto('etiqueta', 'Texto del botón'), texto('url', 'Destino del botón')],
+    }),
+    texto('urlBotonMenu', 'Destino anterior del botón del menú', {
+      group: 'navegacion', readOnly: true,
+      description: 'Campo anterior conservado por compatibilidad. Edita el destino dentro de «Botón del menú».',
+    }),
 
     texto('tituloWeb', 'Título de la pestaña del navegador', { group: 'portada' }),
     parrafo('descripcionSeo', 'Descripción para buscadores y redes', { group: 'portada' }),

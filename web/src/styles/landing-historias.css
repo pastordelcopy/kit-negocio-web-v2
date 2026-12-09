@@ -1,0 +1,75 @@
+/* Landing de Historias Escondidas: misma paleta editorial de la Home. */
+body:has(.landing-historias){
+  --le-paper:#f4ead8;
+  --le-ink:#3f3a32;
+  --le-green:#2c7a4d;
+  --le-earth:#865e52;
+  --le-gold:#ffb33f;
+  background:#f4ead8 url('/brand/papel-arrugado.webp') center top/cover fixed;
+  color:var(--le-ink);
+  font-family:Poppins,"Segoe UI",system-ui,sans-serif;
+}
+body:has(.landing-historias) h1,
+body:has(.landing-historias) h2,
+body:has(.landing-historias) h3{font-family:"Libre Baskerville",Georgia,serif;color:var(--le-green);line-height:1.2}
+.landing-historias{--le-border:rgba(134,94,82,.24);--le-card:rgba(255,249,235,.78)}
+.landing-historias section{padding:clamp(48px,7vw,86px) 24px;border-bottom:1px solid var(--le-border);background:transparent}
+.landing-historias .le-wrap{width:min(1180px,100%);margin:0 auto}
+.landing-historias h1{font-size:clamp(1.7rem,3vw,2.35rem);max-width:22ch;margin:0 0 22px;color:var(--le-green)}
+.landing-historias h2{font-size:clamp(1.7rem,3vw,2.45rem);text-align:center;margin:0 auto 34px;max-width:24ch}
+.landing-historias h3{font-size:1.25rem;color:var(--le-earth);margin:0 0 12px}
+.landing-historias p{color:var(--le-ink);line-height:1.75}
+.landing-historias .le-rich p:last-child{margin-bottom:0}
+.landing-historias .le-hero{padding-top:clamp(40px,6vw,76px)}
+.landing-historias .le-hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:clamp(32px,6vw,82px);align-items:center}
+.landing-historias .le-hero-media{position:relative;min-width:0;aspect-ratio:1.22;isolation:isolate}
+.landing-historias .le-hero-media img,
+.landing-historias .le-example img,
+.landing-historias .le-audience-card img{display:block;width:100%;height:100%;object-fit:cover;filter:drop-shadow(0 10px 14px rgba(68,64,55,.16));--le-mask:linear-gradient(to right,transparent 0,#000 12%),linear-gradient(to left,transparent 0,#000 12%),linear-gradient(to bottom,transparent 0,#000 10%),linear-gradient(to top,transparent 0,#000 5%);-webkit-mask-image:var(--le-mask);-webkit-mask-composite:source-in,source-in,source-in;mask-image:var(--le-mask);mask-composite:intersect}
+.landing-historias .le-photo-placeholder{aspect-ratio:1.22;display:grid;place-items:center;padding:24px;text-align:center;color:var(--le-earth);background:rgba(170,175,154,.25);border:1px dashed rgba(134,94,82,.42);font-family:"Libre Baskerville",Georgia,serif}
+.landing-historias .le-hero-media .le-photo-placeholder{height:100%}
+.landing-historias .le-play{position:absolute;z-index:2;left:50%;top:50%;width:78px;height:78px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:var(--le-gold);color:#3a2a05;text-decoration:none;box-shadow:0 7px 24px rgba(0,0,0,.3);transition:transform .2s,box-shadow .2s}
+.landing-historias .le-play:hover{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 9px 28px rgba(0,0,0,.34)}
+.landing-historias .le-play span{font-size:1.7rem;margin-left:4px}
+.landing-historias .le-kicker{display:block;color:var(--le-earth);font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.landing-historias .le-hero-copy>p,.landing-historias .le-hero-copy .le-rich{font-size:1.08rem;max-width:38em;margin-bottom:24px}
+.landing-historias .le-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 28px;border-radius:999px;background:var(--le-gold);color:#3a2a05;text-decoration:none;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 5px 14px rgba(134,94,82,.15);transition:transform .2s,box-shadow .2s}
+.landing-historias .le-button::after{content:"→";font-size:1rem}
+.landing-historias .le-button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(134,94,82,.22)}
+.landing-historias .le-example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.landing-historias .le-example{min-width:0}
+.landing-historias .le-example img,.landing-historias .le-example .le-photo-placeholder{aspect-ratio:1.2}
+.landing-historias .le-example .le-rich{max-width:37ch;margin:15px auto 0;text-align:center;font-size:.96rem;line-height:1.65}
+.landing-historias .le-process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.landing-historias .le-process-card{position:relative;min-height:230px;padding:54px 26px 26px;background:var(--le-card);border:1px solid rgba(255,255,255,.7);border-radius:8px 18px 8px 16px;box-shadow:0 7px 20px rgba(68,64,55,.08)}
+.landing-historias .le-step{position:absolute;top:17px;left:25px;color:var(--le-green);font:700 1rem "Libre Baskerville",Georgia,serif}
+.landing-historias .le-process-card h3{margin-top:5px}
+.landing-historias .le-audience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.landing-historias .le-audience-card{overflow:hidden;background:var(--le-card);border:1px solid var(--le-border);border-radius:8px 18px 8px 16px;box-shadow:0 7px 20px rgba(68,64,55,.07)}
+.landing-historias .le-audience-card img,.landing-historias .le-audience-placeholder{aspect-ratio:1.65}
+.landing-historias .le-audience-placeholder{display:grid;place-items:center;padding:16px;text-align:center;background:rgba(170,175,154,.23);color:var(--le-earth);font:500 1.1rem "Libre Baskerville",Georgia,serif}
+.landing-historias .le-audience-copy{padding:20px 22px 24px}
+.landing-historias .le-audience-copy h3{font-size:1.15rem}
+.landing-historias .le-audience-copy .le-rich{font-size:.9rem;line-height:1.6}
+.landing-historias .le-cta{padding:58px 24px;text-align:center;background:rgba(255,249,235,.46);color:var(--le-ink)}
+.landing-historias .le-cta .le-kicker{color:var(--le-earth)}
+.landing-historias .le-cta h2{color:var(--le-green)}
+.landing-historias .le-cta p{color:var(--le-ink)}
+.landing-historias .le-cta h2{margin-bottom:15px}
+.landing-historias .le-cta .le-rich{max-width:620px;margin:0 auto 24px}
+.landing-historias .le-cta .le-button{background:var(--le-gold);color:#3a2a05}
+.landing-historias .le-outcome-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.landing-historias .le-outcome{padding:clamp(24px,4vw,42px);background:rgba(255,249,235,.63);border:1px solid var(--le-border);border-radius:8px 18px 8px 16px}
+.landing-historias .le-outcome h2{text-align:left;margin:0 0 18px;font-size:clamp(1.45rem,2.3vw,2rem)}
+.landing-historias .le-inaction h2{color:var(--le-earth)}
+.landing-historias .le-faq-wrap{max-width:850px}
+.landing-historias .le-faq-wrap details{margin-bottom:12px;padding:0 22px;background:rgba(255,249,235,.75);border:1px solid var(--le-border);border-radius:12px}
+.landing-historias .le-faq-wrap summary{padding:17px 0;color:var(--le-green);font-weight:600;cursor:pointer}
+.landing-historias .le-faq-wrap details p{padding-bottom:16px;margin:0}
+.landing-historias .le-signoff{margin:34px 0 0;text-align:center;color:var(--le-earth);font:italic 1rem "Libre Baskerville",Georgia,serif}
+body:has(.landing-historias) main>section#contacto{padding:58px 24px;background:transparent;border-bottom:1px solid rgba(134,94,82,.24)}
+body:has(.landing-historias) main>section#contacto .contenedor{max-width:760px;padding:38px;background:rgba(255,249,235,.78);border:1px solid rgba(134,94,82,.24);border-radius:8px 18px 8px 16px}
+body:has(.landing-historias) main>section#contacto h2{color:#2c7a4d;font-family:"Libre Baskerville",Georgia,serif}
+body:has(.landing-historias) main>section#contacto .boton{background:#ffb33f;color:#3a2a05}
+@media(max-width:850px){.landing-historias .le-hero-grid{grid-template-columns:1fr;gap:34px}.landing-historias .le-hero-media{order:0;aspect-ratio:1.22}.landing-historias .le-hero-copy{order:1}.landing-historias .le-process-grid,.landing-historias .le-audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.landing-historias section{padding:48px 20px}.landing-historias .le-example-grid,.landing-historias .le-process-grid,.landing-historias .le-audience-grid,.landing-historias .le-outcome-grid{grid-template-columns:1fr}.landing-historias .le-example-grid{gap:28px}.landing-historias .le-process-card{min-height:0}.landing-historias h1{font-size:clamp(2rem,10vw,2.8rem)}body:has(.landing-historias) main>section#contacto .contenedor{padding:26px 20px}}

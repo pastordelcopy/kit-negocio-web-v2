@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Newsletter from '../components/Newsletter.astro';
 import Contact from '../components/Contact.astro';
 import { getContenido, paginasPublicas } from '../lib/contenido';
+import { textoEditableAHtml } from '../lib/texto';
+import '../styles/landing-historias.css';
 
 export async function getStaticPaths() {
   const c = await getContenido();
@@ -12,6 +14,8 @@ export async function getStaticPaths() {
 const c = await getContenido();
 const { pagina: p } = Astro.props;
 const esLanding = p.tipo === 'landing';
+const landing = p.landingHistorias;
+const landingPersonalizada = p.slug === 'historias-escondidas' && Boolean(landing);
 const wa = c.negocio.whatsapp
   ? `https://wa.me/${c.negocio.whatsapp}?text=${encodeURIComponent(`Hola, escribo desde ${p.titulo}`)}`
   : null;
@@ -35,8 +39,97 @@ const faqJson = p.faqs.length > 0
   noindex={p.noindex}
 >
   {faqJson && <script slot="head" type="application/ld+json" set:html={faqJson}></script>}
+  {landingPersonalizada && <link slot="head" rel="preconnect" href="https://fonts.googleapis.com" />}
+  {landingPersonalizada && <link slot="head" rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />}
+  {landingPersonalizada && <link slot="head" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />}
 
-  {esLanding ? (
+  {landingPersonalizada ? (
+    <div class="landing-historias">
+      <section class="le-hero">
+        <div class="le-wrap le-hero-grid">
+          <div class="le-hero-media">
+            {p.imagen ? <img src={p.imagen} alt={p.alt} width="900" height="700" fetchpriority="high" /> : <div class="le-photo-placeholder">Historias Escondidas</div>}
+            {landing.videoUrl && <a class="le-play" href={landing.videoUrl} target="_blank" rel="noopener noreferrer" aria-label="Ver el vídeo de Historias Escondidas en YouTube"><span aria-hidden="true">▶</span></a>}
+          </div>
+          <div class="le-hero-copy">
+            <span class="le-kicker">Copy Rural · relatos audiovisuales</span>
+            <h1>{landing.tituloHero || p.titulo}</h1>
+            {landing.textoHeroHtml ? <div class="le-rich" set:html={landing.textoHeroHtml} /> : <p>{p.subtitulo}</p>}
+            {p.mostrarContacto && <a class="le-button" href="#contacto">{p.textoBotonContacto || 'Pedir información'}</a>}
+          </div>
+        </div>
+      </section>
+
+      <section class="le-section le-examples">
+        <div class="le-wrap">
+          <h2>{landing.tituloEjemplos}</h2>
+          <div class="le-example-grid">
+            {landing.ejemplos.map((item) => (
+              <article class="le-example">
+                {item.imagen ? <img src={item.imagen} alt={item.alt} loading="lazy" width="800" height="600" /> : <div class="le-photo-placeholder" aria-hidden="true">Una historia por descubrir</div>}
+                <div class="le-rich" set:html={item.textoHtml} />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="le-section le-process">
+        <div class="le-wrap">
+          <h2>{landing.tituloProceso}</h2>
+          <div class="le-process-grid">
+            {landing.pasos.map((paso, index) => (
+              <article class="le-process-card">
+                <span class="le-step">0{index + 1}</span>
+                <h3>{paso.titulo}</h3>
+                <div class="le-rich" set:html={paso.textoHtml} />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="le-section le-audiences">
+        <div class="le-wrap">
+          <h2>{landing.tituloAudiencias}</h2>
+          <div class="le-audience-grid">
+            {landing.audiencias.map((item) => (
+              <article class="le-audience-card">
+                {item.imagen ? <img src={item.imagen} alt={item.alt} loading="lazy" width="700" height="500" /> : <div class="le-audience-placeholder" aria-hidden="true">{item.titulo}</div>}
+                <div class="le-audience-copy"><h3>{item.titulo}</h3><div class="le-rich" set:html={item.textoHtml} /></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="le-cta">
+        <div class="le-wrap">
+          <span class="le-kicker">La historia empieza con una conversación</span>
+          <h2>{landing.tituloCta}</h2>
+          <div class="le-rich" set:html={landing.textoCtaHtml} />
+          {p.mostrarContacto && <a class="le-button" href="#contacto">{landing.botonCta}</a>}
+        </div>
+      </section>
+
+      <section class="le-section le-outcomes">
+        <div class="le-wrap le-outcome-grid">
+          <article class="le-outcome le-success"><span class="le-kicker">El valor de contarla</span><h2>{landing.tituloExito}</h2><div class="le-rich" set:html={landing.textoExitoHtml} /></article>
+          <article class="le-outcome le-inaction"><span class="le-kicker">Lo que puede quedar atrás</span><h2>{landing.tituloFracaso}</h2><div class="le-rich" set:html={landing.textoFracasoHtml} /></article>
+        </div>
+      </section>
+
+      {p.faqs.length > 0 && (
+        <section class="le-section le-faqs">
+          <div class="le-wrap le-faq-wrap">
+            <h2>Preguntas frecuentes</h2>
+            {p.faqs.map((faq) => <details><summary>{faq.pregunta}</summary><p>{faq.respuesta}</p></details>)}
+            <p class="le-signoff">Historias Escondidas. Un viaje al pasado y mil historias que dejaron huella.</p>
+          </div>
+        </section>
+      )}
+    </div>
+  ) : esLanding ? (
     <>
       <section class={`portada${p.imagen ? '' : ' portada-simple'}`}>
         <div class="contenedor">

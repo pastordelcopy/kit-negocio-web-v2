@@ -32,6 +32,14 @@ export type Pagina = {
   mostrarContacto: boolean; textoBotonContacto: string; mostrarNewsletter: boolean;
   seoTitulo: string; seoDescripcion: string; noindex: boolean;
   faqs: { pregunta: string; respuesta: string }[]; cuerpoHtml: string;
+  landingHistorias?: {
+    videoUrl: string; tituloHero: string; textoHeroHtml: string; tituloEjemplos: string;
+    ejemplos: { imagen: string; alt: string; textoHtml: string }[];
+    tituloProceso: string; pasos: { titulo: string; textoHtml: string }[];
+    tituloAudiencias: string; audiencias: { titulo: string; imagen: string; alt: string; textoHtml: string }[];
+    tituloCta: string; textoCtaHtml: string; botonCta: string;
+    tituloExito: string; textoExitoHtml: string; tituloFracaso: string; textoFracasoHtml: string;
+  };
 };
 export type BotonEnlace = { etiqueta: string; url: string; destacado: boolean };
 export type EnlacesConfig = {
@@ -110,6 +118,19 @@ const consulta = `{
     "slug": slug.current, titulo, tipo, subtitulo, "imagen": imagen.asset->url, "alt": imagen.alt,
     mostrar, mostrarEnMenu, orden, textoMenu, mostrarContacto, textoBotonContacto, mostrarNewsletter,
     seoTitulo, seoDescripcion, noindex, faqs[]{pregunta, respuesta},
+    landingHistorias{
+      videoUrl,
+      tituloHero,
+      textoHero[],
+      tituloEjemplos,
+      ejemplos[]{_key, "imagen": imagen.asset->url, "alt": imagen.alt, texto[]},
+      tituloProceso,
+      pasos[]{_key, titulo, texto[]},
+      tituloAudiencias,
+      audiencias[]{_key, titulo, "imagen": imagen.asset->url, "alt": imagen.alt, texto[]},
+      tituloCta, textoCta[], botonCta,
+      tituloExito, textoExito[], tituloFracaso, textoFracaso[]
+    },
     cuerpo[]{..., _type == "bloqueImagen" => {"url": imagen.asset->url}, _type == "bloqueGaleria" => {..., imagenes[]{..., "url": asset->url}}}
   },
   "enlaces": *[_id == "enlaces"][0]{
@@ -154,13 +175,46 @@ function normalizarProducto(p: any, descripcionHtml: string): Producto {
 // Rellena lo que falte en una página o landing de campaña para que la web nunca se rompa
 function normalizarPagina(p: any, cuerpoHtml: string): Pagina {
   const slug = String(p.slug ?? '').trim().toLowerCase();
+  const fallback = (datos.paginas ?? []).find((pagina: any) => pagina.slug === slug) as any;
+  const landingRaw = p.landingHistorias ?? fallback?.landingHistorias;
+  const htmlTexto = (value: any): string => {
+    if (typeof value === 'string') return parrafosAHtml([value]);
+    if (!Array.isArray(value) || value.length === 0) return '';
+    return typeof value[0] === 'string' ? parrafosAHtml(value) : aHtml(value);
+  };
+  const imagenLanding = (value: any): string => {
+    const url = typeof value === 'string' ? value : value?.url;
+    return optimizada(url, 'w=1000&auto=format');
+  };
+  const landingHistorias = landingRaw ? {
+    videoUrl: landingRaw.videoUrl ?? '',
+    tituloHero: landingRaw.tituloHero ?? 'Convierte tu pasado en una historia que nadie pueda copiar',
+    textoHeroHtml: htmlTexto(landingRaw.textoHero),
+    tituloEjemplos: landingRaw.tituloEjemplos ?? 'Historias escondidas',
+    ejemplos: (landingRaw.ejemplos ?? []).map((item: any) => ({
+      imagen: imagenLanding(item.imagen), alt: item.alt ?? '', textoHtml: htmlTexto(item.texto),
+    })),
+    tituloProceso: landingRaw.tituloProceso ?? 'Cómo creamos tus historias escondidas',
+    pasos: (landingRaw.pasos ?? []).map((item: any) => ({ titulo: item.titulo ?? '', textoHtml: htmlTexto(item.texto) })),
+    tituloAudiencias: landingRaw.tituloAudiencias ?? 'Una historia para cada organización',
+    audiencias: (landingRaw.audiencias ?? []).map((item: any) => ({
+      titulo: item.titulo ?? '', imagen: imagenLanding(item.imagen), alt: item.alt ?? '', textoHtml: htmlTexto(item.texto),
+    })),
+    tituloCta: landingRaw.tituloCta ?? '¿Qué historia esconde tu organización?',
+    textoCtaHtml: htmlTexto(landingRaw.textoCta),
+    botonCta: landingRaw.botonCta ?? 'Cuéntanos tu idea',
+    tituloExito: landingRaw.tituloExito ?? 'Imagina que tus clientes pudieran viajar hasta ese momento',
+    textoExitoHtml: htmlTexto(landingRaw.textoExito),
+    tituloFracaso: landingRaw.tituloFracaso ?? 'Si no se cuenta, la historia sigue escondida',
+    textoFracasoHtml: htmlTexto(landingRaw.textoFracaso),
+  } : undefined;
   return {
     slug,
     titulo: p.titulo ?? '',
     tipo: p.tipo === 'landing' ? 'landing' : 'pagina',
     subtitulo: p.subtitulo ?? '',
-    imagen: optimizada(p.imagen, 'w=1000&auto=format'),
-    alt: p.alt ?? '',
+    imagen: optimizada(p.imagen ?? fallback?.imagen, 'w=1000&auto=format'),
+    alt: p.alt ?? fallback?.alt ?? '',
     mostrar: p.mostrar !== false,
     mostrarEnMenu: p.mostrarEnMenu === true,
     orden: typeof p.orden === 'number' ? p.orden : 1,
@@ -173,6 +227,7 @@ function normalizarPagina(p: any, cuerpoHtml: string): Pagina {
     noindex: p.noindex === true,
     faqs: (p.faqs ?? []).filter((f: any) => f?.pregunta && f?.respuesta),
     cuerpoHtml,
+    landingHistorias,
   };
 }
 

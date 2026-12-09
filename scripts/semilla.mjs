@@ -44,6 +44,35 @@ const parrafoSanity = (t) => ({
   _type: 'block', _key: randomUUID().slice(0, 12), style: 'normal', markDefs: [],
   children: [{ _type: 'span', _key: randomUUID().slice(0, 12), text: t, marks: [] }],
 });
+const textoSanity = (valor) => (Array.isArray(valor) ? valor : [valor])
+  .filter((t) => typeof t === 'string' && t.trim())
+  .map(parrafoSanity);
+const landingHistoriasSanity = (landing) => ({
+  _type: 'landingHistorias',
+  videoUrl: landing.videoUrl,
+  tituloHero: landing.tituloHero,
+  textoHero: textoSanity(landing.textoHero),
+  tituloEjemplos: landing.tituloEjemplos,
+  // Las imágenes locales no se pueden importar como assets de Sanity; se suben desde Studio.
+  ejemplos: (landing.ejemplos ?? []).map(({ texto }) => ({
+    _type: 'ejemploHistoria', _key: randomUUID().slice(0, 12), texto: textoSanity(texto),
+  })),
+  tituloProceso: landing.tituloProceso,
+  pasos: (landing.pasos ?? []).map(({ titulo, texto }) => ({
+    _type: 'pasoHistoria', _key: randomUUID().slice(0, 12), titulo, texto: textoSanity(texto),
+  })),
+  tituloAudiencias: landing.tituloAudiencias,
+  audiencias: (landing.audiencias ?? []).map(({ titulo, texto }) => ({
+    _type: 'tipoOrganizacion', _key: randomUUID().slice(0, 12), titulo, texto: textoSanity(texto),
+  })),
+  tituloCta: landing.tituloCta,
+  textoCta: textoSanity(landing.textoCta),
+  botonCta: landing.botonCta,
+  tituloExito: landing.tituloExito,
+  textoExito: textoSanity(landing.textoExito),
+  tituloFracaso: landing.tituloFracaso,
+  textoFracaso: textoSanity(landing.textoFracaso),
+});
 d.catalogo.categorias.forEach((c) => {
   const { slug, imagen, alt, ...resto } = c; // las imágenes de ejemplo se suben desde el panel
   docs.push({ _id: `categoria-${slug}`, _type: 'categoria', ...resto, slug: { _type: 'slug', current: slug } });
@@ -73,11 +102,12 @@ d.blog.entradas.forEach((e) => {
   });
 });
 (d.paginas ?? []).forEach((p) => {
-  const { slug, imagen, alt, cuerpo, faqs = [], ...resto } = p;
+  const { slug, imagen, alt, cuerpo, faqs = [], landingHistorias, ...resto } = p;
   docs.push({
     _id: `pagina-${slug}`,
     _type: 'pagina',
     ...resto,
+    ...(landingHistorias && { landingHistorias: landingHistoriasSanity(landingHistorias) }),
     slug: { _type: 'slug', current: slug },
     faqs: faqs.map((f) => ({ _type: 'faqPagina', _key: randomUUID().slice(0, 12), ...f })),
     cuerpo: cuerpo.map(parrafoSanity),

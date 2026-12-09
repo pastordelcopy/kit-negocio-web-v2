@@ -230,10 +230,43 @@
                     {
                         "slug": "historias-escondidas",
                         "titulo": "Historias Escondidas",
+                        "landingHistorias": {
+                            "videoUrl": "https://youtu.be/orDL7Jn5DgI?si=bzFeaw0GzFpPcgar",
+                            "tituloHero": "Convierte tu pasado en una historia que nadie pueda copiar",
+                            "textoHero": "Tu organización tiene una historia que contar. Investigamos un episodio documentado y lo convertimos en un relato audiovisual de ficción, creado para acercar ese pasado a tus clientes y visitantes.",
+                            "tituloEjemplos": "Historias escondidas",
+                            "ejemplos": [
+                                { "imagen": "/copy-rural/ruinas-historicas-entre-vegetacion.jpg", "alt": "Ruinas históricas entre vegetación", "texto": "Un antiguo monasterio vuelve a la vida cuando un huésped se cruza con un monje que acaba de recibir una noticia inesperada." },
+                                { "imagen": "/copy-rural/muros-de-un-monasterio-en-ruinas.jpg", "alt": "Muros de un monasterio histórico", "texto": "Una vendimia de otra época, contada a través de quienes trabajaron la tierra y cuidaron las primeras cepas." },
+                                { "imagen": "", "alt": "", "texto": "Un tren llega a la estación en 1929. Bajan sus pasajeros y sus conversaciones llenan el andén." }
+                            ],
+                            "tituloProceso": "Cómo creamos tus historias escondidas",
+                            "pasos": [
+                                { "titulo": "Conversamos", "texto": "Acordamos qué quieres contar, a quién te diriges y qué episodio del pasado puede sostener la historia." },
+                                { "titulo": "Investigamos y escribimos", "texto": "Contrastamos las fuentes y construimos el guion. Lo revisas y apruebas antes de producir las imágenes." },
+                                { "titulo": "Producimos y entregamos", "texto": "Creamos una pieza audiovisual breve con imágenes, narración, música y subtítulos, para los canales que acordemos." }
+                            ],
+                            "tituloAudiencias": "Una historia para cada organización",
+                            "audiencias": [
+                                { "titulo": "Hoteles con historia", "imagen": "", "alt": "", "texto": "Cuenta quiénes habitaron el edificio y qué ocurrió entre sus paredes. La historia puede acompañar la estancia y la visita." },
+                                { "titulo": "Bodegas", "imagen": "", "alt": "", "texto": "Muestra qué hay detrás de una botella: la tierra, las primeras cepas y las personas que hicieron cada vendimia." },
+                                { "titulo": "Empresas familiares", "imagen": "", "alt": "", "texto": "Recupera los primeros pasos, las decisiones y las dificultades que ayudan a explicar cómo es la empresa hoy." },
+                                { "titulo": "Eventos", "imagen": "", "alt": "", "texto": "Conecta el tema, el lugar o el motivo de la celebración con un episodio documentado del pasado." },
+                                { "titulo": "Turismo y destinos", "imagen": "", "alt": "", "texto": "Presenta el municipio, la comarca o la ruta a través de las personas y costumbres que le dieron forma." },
+                                { "titulo": "Museos y cultura", "imagen": "", "alt": "", "texto": "Añade un relato a las exposiciones y visitas: recrea una escena, acompaña a un personaje o presencia un acontecimiento." }
+                            ],
+                            "tituloCta": "¿Qué historia esconde tu organización?",
+                            "textoCta": "Cuéntanos qué quieres conseguir y te explicamos cómo podría tomar forma tu Historia Escondida.",
+                            "botonCta": "Cuéntanos tu idea",
+                            "tituloExito": "Imagina que tus clientes pudieran viajar hasta ese momento",
+                            "textoExito": "Una recreación puede ayudar a descubrir quiénes estuvieron allí y por qué tu lugar, tu empresa o tu producto son como son. También puede acompañar tu web, tus redes, visitas, exposiciones o eventos.",
+                            "tituloFracaso": "Si no se cuenta, la historia sigue escondida",
+                            "textoFracaso": "Lo que vemos hoy no siempre permite entender lo que hay detrás. Los documentos, testimonios y detalles que sostienen un relato pueden ser más difíciles de reunir con el paso del tiempo."
+                        },
                         "tipo": "landing",
                         "subtitulo": "Investigamos el pasado de tu organización y lo convertimos en una historia audiovisual de ficción basada en hechos documentados.",
-                        "imagen": "/brand/copy-rural-campos.jpg",
-                        "alt": "Ilustración de campos y árboles hecha a mano en una tinta, parte de la identidad de Copy Rural.",
+                        "imagen": "/copy-rural/ruinas-historicas-entre-vegetacion.jpg",
+                        "alt": "Ruinas históricas entre vegetación, imagen de una escena del pasado.",
                         "mostrar": true,
                         "mostrarEnMenu": true,
                         "orden": 1,
@@ -256,6 +289,10 @@
                             {
                                 "pregunta": "¿Cómo se define el alcance?",
                                 "respuesta": "Antes de empezar se acuerdan el episodio que se investigará, los formatos, los usos, el calendario y el presupuesto."
+                            },
+                            {
+                                "pregunta": "¿Qué puede convertirse en una historia?",
+                                "respuesta": "Un edificio, una persona, un producto, un documento, un acontecimiento, una tradición u otro recurso del pasado, siempre que exista base documental suficiente."
                             }
                         ],
                         "cuerpo": [

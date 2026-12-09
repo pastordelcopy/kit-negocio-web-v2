@@ -18,7 +18,7 @@ El menú de la izquierda está organizado en **cuatro grupos** para que encuentr
    - **Quiénes somos:** presentación y puntos destacados.
    - **Reseñas y perfiles verificados** *(opcional, apagado por defecto)*: sellos hacia tus perfiles públicos de reseñas (Google Maps, ProvenExpert, Trustpilot, LinkedIn, Doctoralia, Habitissimo…), enlace para que te dejen una reseña y tarjetas con tus mejores reseñas reales verificables.
    - **Servicios** y **Secciones extra de la portada** (listas donde puedes añadir, ordenar o quitar elementos).
-   - **Páginas y landings de campaña:** subpáginas independientes (`/{direccion-web}`) para separar apartados (como *Quiénes somos*) o crear landings específicas para anuncios y redes, eligiendo si salen o no en el menú superior.
+   - **Páginas y landings de campaña:** subpáginas independientes (`/{direccion-web}`) para separar apartados (como *Quiénes somos*) o crear landings específicas para anuncios y redes, eligiendo si salen o no en el menú superior. La página con dirección `historias-escondidas` tiene una pestaña adicional para editar sus secciones e imágenes.
    - **Página /enlaces (Link in bio):** página móvil con tus botones clave, WhatsApp, últimos artículos del blog y redes para poner en tu biografía de Instagram, TikTok o LinkedIn.
 2. **2. Blog**
    - **Blog: ajustes y comentarios:** activar el blog, título, introducción y activar o desactivar los **comentarios** (con tu ID de Cusdis).
@@ -43,6 +43,14 @@ En **Diseño y tipografía** puedes elegir la fuente de titulares y párrafos, c
 Los campos llamados **con formato** son editores de texto enriquecido. Desde su barra puedes aplicar **negrita**, cursiva, subrayado, enlaces, párrafos, títulos H2/H3 y listas. Los campos que indican **anterior (respaldo)** son de solo lectura y conservan el contenido antiguo; edita el campo nuevo «con formato» para cambiar lo que se muestra.
 
 Pulsa **Publish** para guardar los cambios y publicarlos en la web. Los campos se organizan por grupo: **Portada** (hero y textos), **Servicios**, **Proceso**, **Nuestra historia**, **Testimonios**, **Blog**, **Contacto** y **Diseño y tipografía**.
+
+## Editar la landing de Historias Escondidas
+
+En **1. Mi negocio y portada → Páginas y landings de campaña**, abre la página **Historias Escondidas** con dirección `/historias-escondidas/`. Conserva esa dirección y el tipo **Landing de campaña**. En **1. Contenido** puedes cambiar el título, la presentación, la imagen principal y el botón que lleva al formulario.
+
+La pestaña **Landing · Historias Escondidas** contiene el enlace de YouTube de la foto principal, las tres imágenes de ejemplos con sus textos, los tres pasos de trabajo, las seis imágenes y descripciones por tipo de organización, la llamada a la acción y los bloques de éxito e inacción. Los campos de texto enriquecido permiten añadir negrita, cursiva, enlaces, títulos y listas. Las preguntas frecuentes se editan en **1. Contenido → Preguntas frecuentes**.
+
+Usa imágenes JPG, PNG o WebP y completa la descripción alternativa de cada foto. Pulsa **Publish** al terminar. La plantilla mantiene la paleta y el fondo de papel de la Home.
 
 ## Añadir, ordenar y quitar elementos de una lista
 
