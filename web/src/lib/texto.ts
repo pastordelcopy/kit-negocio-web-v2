@@ -41,3 +41,11 @@ export function aHtml(bloques: any[] | null | undefined): string {
     },
   });
 }
+
+// Renderiza textos de Sanity con formato y conserva los textos sencillos del respaldo local.
+export function textoEditableAHtml(valor: unknown): string {
+  if (typeof valor === 'string') return parrafosAHtml([valor]);
+  if (!Array.isArray(valor) || valor.length === 0) return '';
+  if (typeof valor[0] === 'string') return parrafosAHtml(valor as string[]);
+  return aHtml(valor);
+}

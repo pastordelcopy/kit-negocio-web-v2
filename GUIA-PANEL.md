@@ -14,7 +14,7 @@ El menú de la izquierda está organizado en **cuatro grupos** para que encuentr
 1. **1. Mi negocio y portada**
    - **Datos del negocio:** nombre, descripción, **tipo de actividad** (para Google), contacto, horario, **redes sociales** (Instagram, YouTube, TikTok, Facebook y otra; las vacías no se muestran y las demás salen en el pie), colores y **estilo de la web** (Clásico, Moderno o Editorial).
    - **Portada:** titular, presentación, botón e imagen principal.
-   - **Portada · Historias Escondidas:** portada de Copy Rural organizada por secciones: navegación, portada, logos de clientes, servicios, usos del servicio, proceso, historia, testimonios, blog, contacto, preguntas frecuentes y pie de página. En **Usos de Historias Escondidas** puedes editar, añadir y ordenar los cuatro momentos de uso.
+   - **Portada · Historias Escondidas:** portada de Copy Rural: navegación, hero, logotipos, servicios, proceso, historia, testimonios, blog, contacto y pie. Los campos visuales están en **Diseño y tipografía**.
    - **Quiénes somos:** presentación y puntos destacados.
    - **Reseñas y perfiles verificados** *(opcional, apagado por defecto)*: sellos hacia tus perfiles públicos de reseñas (Google Maps, ProvenExpert, Trustpilot, LinkedIn, Doctoralia, Habitissimo…), enlace para que te dejen una reseña y tarjetas con tus mejores reseñas reales verificables.
    - **Servicios** y **Secciones extra de la portada** (listas donde puedes añadir, ordenar o quitar elementos).
@@ -34,18 +34,15 @@ El menú de la izquierda está organizado en **cuatro grupos** para que encuentr
 2. Haz clic en el campo y escribe. El borrador se guarda solo.
 3. Pulsa **Publish** (botón verde, abajo a la derecha). Hasta que no lo pulses, la web no ve el cambio.
 
-## Cambiar una imagen
+## Cambiar imágenes, textos y formato de Historias Escondidas
 
-### Vídeo en la HERO de Historias Escondidas
+En **Portada · Historias Escondidas**, abre el grupo **Portada** y cambia **Foto del hero (con bordes difuminados)** para reemplazar la imagen que enlaza a la landing. En ese grupo también puedes cambiar el logotipo, las imágenes de los clientes, las fotos de los servicios y la foto de Carlos. Usa el punto de interés para elegir el recorte y escribe la descripción alternativa.
 
-En **Portada · Historias Escondidas**, dentro del grupo **Portada**, pulsa **View draft** si estás viendo la versión publicada. Pega una URL normal de YouTube o Vimeo en **Vídeo de la HERO**. Al publicar, se reproducirá junto al titular. El campo admite enlaces `https://`; no subas el archivo de vídeo a Sanity.
+En **Diseño y tipografía** puedes elegir la fuente de titulares y párrafos, cambiar el tamaño del H1, los títulos de sección, los títulos de servicio y el texto general. También puedes alternar las presentaciones de servicios (integrada o tarjetas) y proceso (línea de tiempo o tarjetas). Los tamaños admiten límites para mantener la lectura en móvil.
 
-1. Abre el bloque (por ejemplo, Portada).
-2. Arrastra la foto al campo **Imagen** o pulsa para elegirla.
-3. Rellena **Descripción de la imagen**: sirve para personas que usan lector de pantalla y para Google. La web la usa como texto alternativo.
-4. Pulsa **Publish**.
+Los campos llamados **con formato** son editores de texto enriquecido. Desde su barra puedes aplicar **negrita**, cursiva, subrayado, enlaces, párrafos, títulos H2/H3 y listas. Los campos que indican **anterior (respaldo)** son de solo lectura y conservan el contenido antiguo; edita el campo nuevo «con formato» para cambiar lo que se muestra.
 
-En **Portada · Historias Escondidas**, abre la pestaña correspondiente y reemplaza la imagen en el campo que indica su uso, por ejemplo, **Logotipo**, **Imagen de fondo de portada**, **Logotipo** de cada cliente o **Foto de Carlos**. La tipografía Poppins, los colores y la maquetación están en `web/src/styles/copy-rural.css`.
+Pulsa **Publish** para guardar los cambios y publicarlos en la web. Los campos se organizan por grupo: **Portada** (hero y textos), **Servicios**, **Proceso**, **Nuestra historia**, **Testimonios**, **Blog**, **Contacto** y **Diseño y tipografía**.
 
 ## Añadir, ordenar y quitar elementos de una lista
 

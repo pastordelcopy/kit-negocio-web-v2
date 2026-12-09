@@ -3,6 +3,17 @@
   "descripcionSeo": "Historias Escondidas de Copy Rural: relatos audiovisuales de ficción basados en hechos documentados para organizaciones con una historia que contar.",
   "logo": { "url": "/copy-rural/copy-rural.png", "alt": "Copy Rural" },
   "fondoHero": "/copy-rural/hero-bg.jpg",
+  "fotoHero": { "url": "/copy-rural/ruinas-historicas-entre-vegetacion.jpg", "alt": "Ruinas históricas entre vegetación" },
+  "diseno": {
+    "fuenteTitulares": "Libre Baskerville",
+    "fuenteTexto": "Poppins",
+    "tamanoTitularHero": 38,
+    "tamanoTitulos": 28,
+    "tamanoTitulosServicio": 24,
+    "tamanoTexto": 16,
+    "modeloServicios": "integrado",
+    "modeloProceso": "linea"
+  },
   "navegacion": [
     { "etiqueta": "Servicios", "url": "#servicios" },
     { "etiqueta": "Historias Escondidas", "url": "#historias-escondidas" },

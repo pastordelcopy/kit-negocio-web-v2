@@ -310,34 +310,48 @@ export async function getContenido(): Promise<Contenido> {
 export async function getLandingCopyRural() {
   try {
     const r = await sanityClient.fetch(`*[_id == "landingCopyRural"][0]{
-      "logo": logo{alt, "url": asset->url}, "fondoHero": fondoHero{alt, "url": asset->url},
+      "logo": logo{alt, "url": asset->url}, "fondoHero": fondoHero{alt, "url": asset->url}, "fotoHero": fotoHero{alt, "url": asset->url},
+      fuenteTitulares, fuenteTexto, tamanoTitularHero, tamanoTitulos, tamanoTitulosServicio, tamanoTexto, modeloServicios, modeloProceso,
       navegacion[]{etiqueta, url, externo}, botonMenu{etiqueta, url},
-      tituloWeb, descripcionSeo, etiquetaHero, tituloHero, textoHero, botonHero, urlBotonHero, textoVideo, urlVideoHero,
+      tituloWeb, descripcionSeo, etiquetaHero, tituloHero, textoHero, textoHeroRico, botonHero, urlBotonHero, textoVideo, urlVideoHero,
       tituloClientes, clientes[]{nombre, "alt": imagen.alt, "url": imagen.asset->url},
-      tituloServicios, servicios[]{ancla, titulo, texto, "alt": imagen.alt, "url": imagen.asset->url, textoBoton, urlBoton, externo},
+      tituloServicios, servicios[]{ancla, titulo, texto, textoRico, "alt": imagen.alt, "url": imagen.asset->url, textoBoton, urlBoton, externo},
       tituloUsos, introduccionUsos, usos[]{_key, titulo, texto},
-      tituloProceso, introduccionProceso, pasos[]{titulo, texto},
-      tituloHistoria, parrafosHistoria, "imagenHistoria": imagenHistoria{alt, "url": asset->url},
-      tituloTestimonios, testimonios[]{cita, autor, detalle},
-      tituloBlog, textoBlog, botonBlog, urlBlog, externoBlog,
-      tituloContacto, textoContacto, emailContacto, placeholderNombre, placeholderOrganizacion, placeholderEmail, placeholderMensaje, textoPrivacidad, textoEnlacePrivacidad, urlPrivacidad, botonContacto,
+      tituloProceso, introduccionProceso, introduccionProcesoRica, pasos[]{titulo, texto, textoRico},
+      tituloHistoria, parrafosHistoria, historiaRica, "imagenHistoria": imagenHistoria{alt, "url": asset->url},
+      tituloTestimonios, testimonios[]{cita, citaRica, autor, detalle},
+      tituloBlog, textoBlog, textoBlogRico, botonBlog, urlBlog, externoBlog,
+      tituloContacto, textoContacto, textoContactoRico, emailContacto, placeholderNombre, placeholderOrganizacion, placeholderEmail, placeholderMensaje, textoPrivacidad, textoEnlacePrivacidad, urlPrivacidad, botonContacto,
       tituloFaq, preguntas[]{pregunta, respuesta}, emailPie, enlacesLegales[]{etiqueta, url}, redesSociales[]{etiqueta, url}
     }`);
     if (r) {
       const img = (sanityImage: any, localImage: any) => ({ ...localImage, ...(sanityImage?.url ? { url: sanityImage.url } : {}), alt: sanityImage?.alt || localImage?.alt || '' });
+      const limite = (value: any, min: number, max: number, fallback: number) => Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback;
+      const opcion = (value: any, options: string[], fallback: string) => options.includes(value) ? value : fallback;
       return {
         ...copyRuralLocal,
         titulo: r.tituloWeb ?? copyRuralLocal.titulo,
         descripcionSeo: r.descripcionSeo ?? copyRuralLocal.descripcionSeo,
         logo: img(r.logo, copyRuralLocal.logo),
         fondoHero: r.fondoHero?.url ?? copyRuralLocal.fondoHero,
+        fotoHero: img(r.fotoHero, copyRuralLocal.fotoHero),
+        diseno: {
+          fuenteTitulares: opcion(r.fuenteTitulares, ['Libre Baskerville', 'Poppins', 'Georgia'], copyRuralLocal.diseno.fuenteTitulares),
+          fuenteTexto: opcion(r.fuenteTexto, ['Poppins', 'Libre Baskerville', 'Arial'], copyRuralLocal.diseno.fuenteTexto),
+          tamanoTitularHero: limite(r.tamanoTitularHero, 26, 64, copyRuralLocal.diseno.tamanoTitularHero),
+          tamanoTitulos: limite(r.tamanoTitulos, 20, 44, copyRuralLocal.diseno.tamanoTitulos),
+          tamanoTitulosServicio: limite(r.tamanoTitulosServicio, 18, 36, copyRuralLocal.diseno.tamanoTitulosServicio),
+          tamanoTexto: limite(r.tamanoTexto, 14, 22, copyRuralLocal.diseno.tamanoTexto),
+          modeloServicios: opcion(r.modeloServicios, ['integrado', 'tarjetas'], copyRuralLocal.diseno.modeloServicios),
+          modeloProceso: opcion(r.modeloProceso, ['linea', 'tarjetas'], copyRuralLocal.diseno.modeloProceso),
+        },
         navegacion: r.navegacion ?? copyRuralLocal.navegacion,
         botonNavegacion: r.botonMenu ?? copyRuralLocal.botonNavegacion,
         hero: {
           ...copyRuralLocal.hero,
           etiqueta: r.etiquetaHero ?? copyRuralLocal.hero.etiqueta,
           titulo: r.tituloHero ?? copyRuralLocal.hero.titulo,
-          texto: r.textoHero ?? copyRuralLocal.hero.texto,
+          texto: r.textoHeroRico?.length ? r.textoHeroRico : r.textoHero ?? copyRuralLocal.hero.texto,
           boton: { etiqueta: r.botonHero ?? copyRuralLocal.hero.boton.etiqueta, url: r.urlBotonHero ?? copyRuralLocal.hero.boton.url },
           textoVideo: r.textoVideo ?? copyRuralLocal.hero.textoVideo,
           videoUrl: r.urlVideoHero ?? copyRuralLocal.hero.videoUrl,
@@ -347,6 +361,7 @@ export async function getLandingCopyRural() {
         tituloServicios: r.tituloServicios ?? copyRuralLocal.tituloServicios,
         servicios: (r.servicios ?? copyRuralLocal.servicios).map((x: any, i: number) => ({
           ...copyRuralLocal.servicios[i], ...x,
+          texto: x.textoRico?.length ? x.textoRico : x.texto ?? copyRuralLocal.servicios[i]?.texto,
           imagen: x.url ?? copyRuralLocal.servicios[i]?.imagen,
           alt: x.alt || x.titulo || '',
           boton: { etiqueta: x.textoBoton ?? copyRuralLocal.servicios[i]?.boton.etiqueta, url: x.urlBoton ?? copyRuralLocal.servicios[i]?.boton.url, externo: x.externo ?? copyRuralLocal.servicios[i]?.boton.externo },
@@ -356,18 +371,31 @@ export async function getLandingCopyRural() {
           introduccion: r.introduccionUsos ?? copyRuralLocal.aplicaciones.introduccion,
           usos: r.usos ?? copyRuralLocal.aplicaciones.usos,
         },
-        proceso: { titulo: r.tituloProceso ?? copyRuralLocal.proceso.titulo, introduccion: r.introduccionProceso ?? copyRuralLocal.proceso.introduccion, pasos: r.pasos ?? copyRuralLocal.proceso.pasos },
+        proceso: {
+          titulo: r.tituloProceso ?? copyRuralLocal.proceso.titulo,
+          introduccion: r.introduccionProcesoRica?.length ? r.introduccionProcesoRica : r.introduccionProceso ?? copyRuralLocal.proceso.introduccion,
+          pasos: (r.pasos ?? copyRuralLocal.proceso.pasos).map((x: any, i: number) => ({
+            ...copyRuralLocal.proceso.pasos[i], ...x,
+            texto: x.textoRico?.length ? x.textoRico : x.texto ?? copyRuralLocal.proceso.pasos[i]?.texto,
+          })),
+        },
         historia: {
           titulo: r.tituloHistoria ?? copyRuralLocal.historia.titulo,
-          parrafos: r.parrafosHistoria ?? copyRuralLocal.historia.parrafos,
+          parrafos: r.historiaRica?.length ? r.historiaRica : r.parrafosHistoria ?? copyRuralLocal.historia.parrafos,
           imagen: r.imagenHistoria?.url ?? copyRuralLocal.historia.imagen,
           alt: r.imagenHistoria?.alt ?? copyRuralLocal.historia.alt,
         },
-        testimonios: { titulo: r.tituloTestimonios ?? copyRuralLocal.testimonios.titulo, lista: r.testimonios ?? copyRuralLocal.testimonios.lista },
-        blog: { titulo: r.tituloBlog ?? copyRuralLocal.blog.titulo, texto: r.textoBlog ?? copyRuralLocal.blog.texto, boton: { etiqueta: r.botonBlog ?? copyRuralLocal.blog.boton.etiqueta, url: r.urlBlog ?? copyRuralLocal.blog.boton.url, externo: r.externoBlog ?? copyRuralLocal.blog.boton.externo } },
+        testimonios: {
+          titulo: r.tituloTestimonios ?? copyRuralLocal.testimonios.titulo,
+          lista: (r.testimonios ?? copyRuralLocal.testimonios.lista).map((x: any, i: number) => ({
+            ...copyRuralLocal.testimonios.lista[i], ...x,
+            cita: x.citaRica?.length ? x.citaRica : x.cita ?? copyRuralLocal.testimonios.lista[i]?.cita,
+          })),
+        },
+        blog: { titulo: r.tituloBlog ?? copyRuralLocal.blog.titulo, texto: r.textoBlogRico?.length ? r.textoBlogRico : r.textoBlog ?? copyRuralLocal.blog.texto, boton: { etiqueta: r.botonBlog ?? copyRuralLocal.blog.boton.etiqueta, url: r.urlBlog ?? copyRuralLocal.blog.boton.url, externo: r.externoBlog ?? copyRuralLocal.blog.boton.externo } },
         contacto: {
           titulo: r.tituloContacto ?? copyRuralLocal.contacto.titulo,
-          texto: r.textoContacto ?? copyRuralLocal.contacto.texto,
+          texto: r.textoContactoRico?.length ? r.textoContactoRico : r.textoContacto ?? copyRuralLocal.contacto.texto,
           email: r.emailContacto ?? copyRuralLocal.contacto.email,
           nombrePlaceholder: r.placeholderNombre ?? copyRuralLocal.contacto.nombrePlaceholder,
           organizacionPlaceholder: r.placeholderOrganizacion ?? copyRuralLocal.contacto.organizacionPlaceholder,

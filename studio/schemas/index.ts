@@ -10,6 +10,29 @@ const texto = (name: string, title: string, extra: Record<string, unknown> = {})
   defineField({ name, title, type: 'string', ...extra });
 const parrafo = (name: string, title: string, extra: Record<string, unknown> = {}) =>
   defineField({ name, title, type: 'text', rows: 3, ...extra });
+const textoConFormato = (name: string, title: string, extra: Record<string, unknown> = {}) =>
+  defineField({
+    name, title, type: 'array',
+    description: 'Puedes usar párrafos, títulos pequeños, negrita, cursiva y enlaces. El diseño general se ajusta en «Diseño y tipografía».',
+    of: [defineArrayMember({
+      type: 'block',
+      styles: [
+        { title: 'Párrafo', value: 'normal' },
+        { title: 'Título 2', value: 'h2' },
+        { title: 'Título 3', value: 'h3' },
+        { title: 'Cita', value: 'blockquote' },
+      ],
+      lists: [{ title: 'Viñetas', value: 'bullet' }, { title: 'Numerada', value: 'number' }],
+      marks: {
+        decorators: [{ title: 'Negrita', value: 'strong' }, { title: 'Cursiva', value: 'em' }, { title: 'Subrayado', value: 'underline' }],
+        annotations: [{
+          name: 'link', type: 'object', title: 'Enlace',
+          fields: [defineField({ name: 'href', title: 'Dirección web', type: 'url', validation: (r) => r.uri({ scheme: ['http', 'https', 'mailto'] }) })],
+        }],
+      },
+    })],
+    ...extra,
+  });
 const url = (name: string, title: string, description = 'Déjalo vacío para no mostrarla. Empieza por https://') =>
   defineField({ name, title, type: 'url', description, validation: (r) => r.uri({ scheme: ['https'] }) });
 const interruptor = (name: string, title: string, initialValue = true, extra: Record<string, unknown> = {}) =>
@@ -744,6 +767,7 @@ const landingCopyRural = defineType({
     { name: 'blog', title: 'Blog' },
     { name: 'contacto', title: 'Contacto' },
     { name: 'faq', title: 'Preguntas frecuentes' },
+    { name: 'diseno', title: 'Diseño y tipografía' },
     { name: 'pie', title: 'Pie de página' },
   ],
   fields: [
@@ -771,13 +795,13 @@ const landingCopyRural = defineType({
     parrafo('descripcionSeo', 'Descripción para buscadores y redes', { group: 'portada' }),
     texto('etiquetaHero', 'Frase breve sobre el titular', { group: 'portada' }),
     texto('tituloHero', 'Titular principal', { group: 'portada', validation: (r) => r.required() }),
-    parrafo('textoHero', 'Presentación', { group: 'portada' }),
+    parrafo('textoHero', 'Presentación anterior (respaldo)', { group: 'portada', readOnly: true }),
     texto('botonHero', 'Texto del botón principal', { group: 'portada' }),
     texto('urlBotonHero', 'Destino del botón principal', { group: 'portada' }),
-    texto('textoVideo', 'Texto que aparece en el espacio del vídeo', { group: 'portada' }),
+    texto('textoVideo', 'Texto alternativo del vídeo antiguo', { group: 'portada', readOnly: true, description: 'La portada ahora muestra una foto con enlace a la landing; este campo se conserva por compatibilidad.' }),
     defineField({
-      name: 'urlVideoHero', title: 'Vídeo de la HERO (YouTube o Vimeo)', type: 'string', group: 'portada',
-      description: 'Abre View draft si estás viendo la versión publicada. Pega el enlace normal para compartir de YouTube o Vimeo. El vídeo se reproduce junto al titular; no subas el archivo a Sanity.',
+      name: 'urlVideoHero', title: 'Vídeo del hero antiguo (no se muestra)', type: 'string', group: 'portada', readOnly: true,
+      description: 'La portada ahora usa una imagen enlazada a Historias Escondidas. Este campo se conserva por compatibilidad.',
       validation: (rule) => rule.custom((value) => {
         if (!value) return true;
         try {
@@ -792,8 +816,35 @@ const landingCopyRural = defineType({
       }),
     }),
     defineField({
-      name: 'fondoHero', title: 'Imagen de fondo de portada', type: 'image', group: 'portada',
+      name: 'fondoHero', title: 'Fondo anterior (no se muestra)', type: 'image', group: 'portada', readOnly: true,
       options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()],
+    }),
+    defineField({
+      name: 'fotoHero', title: 'Foto del hero (con bordes difuminados)', type: 'image', group: 'portada',
+      description: 'Es la imagen que aparece junto al titular y enlaza a Historias Escondidas. Recórtala con el punto de interés.',
+      options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()],
+    }),
+    textoConFormato('textoHeroRico', 'Presentación con formato', { group: 'portada' }),
+
+    defineField({
+      name: 'fuenteTitulares', title: 'Tipografía de titulares', type: 'string', group: 'diseno', initialValue: 'Libre Baskerville',
+      options: { layout: 'dropdown', list: [{ title: 'Libre Baskerville (recomendada)', value: 'Libre Baskerville' }, { title: 'Poppins', value: 'Poppins' }, { title: 'Georgia', value: 'Georgia' }] },
+    }),
+    defineField({
+      name: 'fuenteTexto', title: 'Tipografía de párrafos', type: 'string', group: 'diseno', initialValue: 'Poppins',
+      options: { layout: 'dropdown', list: [{ title: 'Poppins (recomendada)', value: 'Poppins' }, { title: 'Libre Baskerville', value: 'Libre Baskerville' }, { title: 'Arial', value: 'Arial' }] },
+    }),
+    defineField({ name: 'tamanoTitularHero', title: 'Tamaño del titular principal (px)', type: 'number', group: 'diseno', initialValue: 38, validation: (r) => r.min(26).max(64) }),
+    defineField({ name: 'tamanoTitulos', title: 'Tamaño de los títulos de sección (px)', type: 'number', group: 'diseno', initialValue: 28, validation: (r) => r.min(20).max(44) }),
+    defineField({ name: 'tamanoTitulosServicio', title: 'Tamaño de los títulos de servicio (px)', type: 'number', group: 'diseno', initialValue: 24, validation: (r) => r.min(18).max(36) }),
+    defineField({ name: 'tamanoTexto', title: 'Tamaño del texto general (px)', type: 'number', group: 'diseno', initialValue: 16, validation: (r) => r.min(14).max(22) }),
+    defineField({
+      name: 'modeloServicios', title: 'Presentación de servicios', type: 'string', group: 'diseno', initialValue: 'integrado',
+      options: { layout: 'radio', list: [{ title: 'Integrada en el papel', value: 'integrado' }, { title: 'Tarjetas con fondo', value: 'tarjetas' }] },
+    }),
+    defineField({
+      name: 'modeloProceso', title: 'Presentación del proceso', type: 'string', group: 'diseno', initialValue: 'linea',
+      options: { layout: 'radio', list: [{ title: 'Línea de tiempo', value: 'linea' }, { title: 'Tarjetas', value: 'tarjetas' }] },
     }),
 
     texto('tituloClientes', 'Título del bloque de clientes', { group: 'clientes' }),
@@ -817,7 +868,8 @@ const landingCopyRural = defineType({
         fields: [
           texto('ancla', 'Ancla interna (sin #)', { description: 'Conecta el enlace del menú con esta tarjeta.' }),
           texto('titulo', 'Nombre del servicio', { validation: (r) => r.required() }),
-          parrafo('texto', 'Descripción'),
+          parrafo('texto', 'Descripción anterior (respaldo)', { readOnly: true }),
+          textoConFormato('textoRico', 'Descripción con formato'),
           defineField({ name: 'imagen', title: 'Imagen', type: 'image', options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()] }),
           texto('textoBoton', 'Texto del botón'),
           texto('urlBoton', 'Destino del botón'),
@@ -843,14 +895,16 @@ const landingCopyRural = defineType({
     }),
 
     texto('tituloProceso', 'Título del proceso', { group: 'proceso' }),
-    parrafo('introduccionProceso', 'Introducción del proceso', { group: 'proceso' }),
+    parrafo('introduccionProceso', 'Introducción anterior (respaldo)', { group: 'proceso', readOnly: true }),
+    textoConFormato('introduccionProcesoRica', 'Introducción con formato', { group: 'proceso' }),
     defineField({
       name: 'pasos', title: 'Pasos', type: 'array', group: 'proceso',
-      of: [{ type: 'object', name: 'pasoLanding', title: 'Paso', fields: [texto('titulo', 'Nombre del paso', { validation: (r) => r.required() }), parrafo('texto', 'Descripción')] }],
+      of: [{ type: 'object', name: 'pasoLanding', title: 'Paso', fields: [texto('titulo', 'Nombre del paso', { validation: (r) => r.required() }), parrafo('texto', 'Descripción anterior (respaldo)', { readOnly: true }), textoConFormato('textoRico', 'Descripción con formato')] }],
     }),
 
     texto('tituloHistoria', 'Título de la historia', { group: 'historia' }),
-    defineField({ name: 'parrafosHistoria', title: 'Párrafos', type: 'array', group: 'historia', of: [{ type: 'text', rows: 3 }] }),
+    defineField({ name: 'parrafosHistoria', title: 'Párrafos anteriores (respaldo)', type: 'array', group: 'historia', readOnly: true, of: [{ type: 'text', rows: 3 }] }),
+    textoConFormato('historiaRica', 'Historia con formato', { group: 'historia' }),
     defineField({
       name: 'imagenHistoria', title: 'Foto de Carlos', type: 'image', group: 'historia',
       options: { hotspot: true, accept: FORMATOS_IMAGEN }, fields: [altImagen()],
@@ -859,17 +913,19 @@ const landingCopyRural = defineType({
     texto('tituloTestimonios', 'Título de testimonios', { group: 'testimonios' }),
     defineField({
       name: 'testimonios', title: 'Testimonios', type: 'array', group: 'testimonios',
-      of: [{ type: 'object', name: 'testimonioLanding', title: 'Testimonio', fields: [parrafo('cita', 'Texto de la cita', { validation: (r) => r.required() }), texto('autor', 'Nombre', { validation: (r) => r.required() }), texto('detalle', 'Organización o actividad')] }],
+      of: [{ type: 'object', name: 'testimonioLanding', title: 'Testimonio', fields: [parrafo('cita', 'Texto anterior (respaldo)', { readOnly: true }), textoConFormato('citaRica', 'Cita con formato'), texto('autor', 'Nombre', { validation: (r) => r.required() }), texto('detalle', 'Organización o actividad')] }],
     }),
 
     texto('tituloBlog', 'Título del bloque del blog', { group: 'blog' }),
-    parrafo('textoBlog', 'Texto del bloque del blog', { group: 'blog' }),
+    parrafo('textoBlog', 'Texto anterior (respaldo)', { group: 'blog', readOnly: true }),
+    textoConFormato('textoBlogRico', 'Texto del blog con formato', { group: 'blog' }),
     texto('botonBlog', 'Texto del botón del blog', { group: 'blog' }),
     texto('urlBlog', 'Enlace al blog', { group: 'blog' }),
     interruptor('externoBlog', 'Abrir el enlace del blog en otra pestaña', true, { group: 'blog' }),
 
     texto('tituloContacto', 'Título de contacto', { group: 'contacto' }),
-    parrafo('textoContacto', 'Introducción del formulario', { group: 'contacto' }),
+    parrafo('textoContacto', 'Introducción anterior (respaldo)', { group: 'contacto', readOnly: true }),
+    textoConFormato('textoContactoRico', 'Introducción con formato', { group: 'contacto' }),
     texto('emailContacto', 'Correo que recibirá las consultas', { group: 'contacto' }),
     texto('placeholderNombre', 'Ayuda del campo Nombre', { group: 'contacto' }),
     texto('placeholderOrganizacion', 'Ayuda del campo Organización', { group: 'contacto' }),

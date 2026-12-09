@@ -19,6 +19,22 @@
     },
     "alt": "Imagen de fondo de Historias Escondidas"
   },
+  "fotoHero": {
+    "_type": "image",
+    "asset": {
+      "_ref": "image-4ca7c7d04feaf215cdfe90c6f0732dd02901b7eb-585x462-jpg",
+      "_type": "reference"
+    },
+    "alt": "Ruinas históricas entre vegetación"
+  },
+  "fuenteTitulares": "Libre Baskerville",
+  "fuenteTexto": "Poppins",
+  "tamanoTitularHero": 38,
+  "tamanoTitulos": 28,
+  "tamanoTitulosServicio": 24,
+  "tamanoTexto": 16,
+  "modeloServicios": "integrado",
+  "modeloProceso": "linea",
   "navegacion": [
     {
       "_type": "enlacePortada",

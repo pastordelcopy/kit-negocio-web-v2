@@ -54,7 +54,7 @@ const faqJson = p.faqs.length > 0
         </div>
       </section>
       {(p.cuerpoHtml || p.faqs.length > 0) && (
-        <article class="articulo">
+        <article class="articulo" id={esLanding ? 'video' : undefined}>
           {p.cuerpoHtml && <div class="texto-libre" set:html={p.cuerpoHtml} />}
           {p.faqs.length > 0 && (
             <section class="faqs-entrada">
