@@ -800,8 +800,8 @@ const landingCopyRural = defineType({
     texto('urlBotonHero', 'Destino del botón principal', { group: 'portada' }),
     texto('textoVideo', 'Texto alternativo del vídeo antiguo', { group: 'portada', readOnly: true, description: 'La portada ahora muestra una foto con enlace a la landing; este campo se conserva por compatibilidad.' }),
     defineField({
-      name: 'urlVideoHero', title: 'Vídeo del hero antiguo (no se muestra)', type: 'string', group: 'portada', readOnly: true,
-      description: 'La portada ahora usa una imagen enlazada a Historias Escondidas. Este campo se conserva por compatibilidad.',
+      name: 'urlVideoHero', title: 'Enlace de YouTube del botón sobre la foto', type: 'string', group: 'portada',
+      description: 'Al pulsar el botón amarillo sobre la foto, se abre este vídeo de YouTube en una pestaña nueva. Pega el enlace para compartir.',
       validation: (rule) => rule.custom((value) => {
         if (!value) return true;
         try {

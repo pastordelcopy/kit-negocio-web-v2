@@ -26,9 +26,9 @@
     "etiqueta": "",
     "titulo": "Convierte tu pasado en una historia que nadie pueda copiar.",
     "texto": "Recreamos un episodio real y documentado de tu trayectoria en un relato audiovisual que emociona, enriquece la experiencia de tus clientes y te diferencia.",
-    "boton": { "etiqueta": "Cuéntame más", "url": "#contacto" },
+    "boton": { "etiqueta": "Cuéntame más", "url": "/historias-escondidas/" },
     "textoVideo": "Vídeo de Historias Escondidas",
-    "videoUrl": ""
+    "videoUrl": "https://youtu.be/orDL7Jn5DgI?si=bzFeaw0GzFpPcgar"
   },
   "tituloClientes": "Han confiado en Copy Rural",
   "clientes": [

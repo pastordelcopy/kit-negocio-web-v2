@@ -7,6 +7,9 @@ import '../styles/copy-rural-home-final.css';
 
 const c = await getLandingCopyRural();
 const externos = (external?: boolean) => external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const destinoLanding = '/historias-escondidas/';
+const destinoBotonHero = c.hero.boton.url === '#contacto' ? destinoLanding : c.hero.boton.url;
+const enlaceYouTubeHero = c.hero.videoUrl || 'https://youtu.be/orDL7Jn5DgI?si=bzFeaw0GzFpPcgar';
 const videoEmbedUrl = '';
 ---
 <!doctype html>
@@ -38,10 +41,10 @@ const videoEmbedUrl = '';
         <div>{c.hero.etiqueta && <span class="tag">{c.hero.etiqueta}</span>}
           <h1>{c.hero.titulo}</h1>
           <div class="editable-copy hero-copy" set:html={textoEditableAHtml(c.hero.texto)}></div>
-          <a class="btn" href={c.hero.boton.url} style="margin-top:14px">{c.hero.boton.etiqueta}</a>
+          <a class="btn" href={destinoBotonHero} style="margin-top:14px">{c.hero.boton.etiqueta}</a>
         </div>
         <div class={`vid${videoEmbedUrl ? ' vid-reproductor' : ''}`}>
-          {!videoEmbedUrl && <a class="hero-play" href="/historias-escondidas/#video" aria-label="Ver la historia audiovisual en la página de Historias Escondidas"><span aria-hidden="true">▶</span></a>}
+          {!videoEmbedUrl && <a class="hero-play" href={enlaceYouTubeHero} {...externos(true)} aria-label="Ver Historias Escondidas en YouTube"><span aria-hidden="true">▶</span></a>}
           {videoEmbedUrl
             ? <iframe src={videoEmbedUrl} title={c.hero.textoVideo} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             : <div class="vid-placeholder"><span>Historias Escondidas</span><p>Investigación histórica<br />Guion de ficción<br />Recreación audiovisual</p><small>Los hechos documentados sostienen el relato.</small></div>}

@@ -76,7 +76,8 @@
   "tituloHero": "El pasado de tu organización esconde una gran historia",
   "textoHero": "Convierto un lugar, una persona, un producto o una tradición de tu historia en una pieza audiovisual que emociona, diferencia tu marca y conecta con tus clientes.",
   "botonHero": "Cuéntame más",
-  "urlBotonHero": "#contacto",
+  "urlBotonHero": "/historias-escondidas/",
+  "urlVideoHero": "https://youtu.be/orDL7Jn5DgI?si=bzFeaw0GzFpPcgar",
   "textoVideo": "Vídeo de Historias Escondidas",
   "tituloClientes": "Han confiado en Copy Rural",
   "clientes": [
