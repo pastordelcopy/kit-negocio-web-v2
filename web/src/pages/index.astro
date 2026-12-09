@@ -104,12 +104,18 @@ if (videoUrl) {
 
       <section id="contacto"><div class="wrap cf center"><div class="stripe"></div>
         <h2>{c.contacto.titulo}</h2><p>{c.contacto.texto}</p>
-        <form onsubmit="return go(event)" data-email={c.contacto.email} data-asunto={c.contacto.titulo} data-introduccion={c.contacto.texto} data-etiqueta-nombre={c.contacto.nombrePlaceholder} data-etiqueta-organizacion={c.contacto.organizacionPlaceholder} data-etiqueta-email={c.contacto.emailPlaceholder}>
-          <input type="text" id="n" placeholder={c.contacto.nombrePlaceholder} required />
-          <input type="text" id="o" placeholder={c.contacto.organizacionPlaceholder} />
-          <input type="email" id="e" placeholder={c.contacto.emailPlaceholder} required />
-          <textarea id="m" rows="4" placeholder={c.contacto.mensajePlaceholder}></textarea>
-          <label><input type="checkbox" required /><span>{c.contacto.textoPrivacidad} <a href={c.contacto.urlPrivacidad} target="_blank" rel="noopener noreferrer">{c.contacto.textoEnlacePrivacidad}</a></span></label>
+        <form name="contacto-copy-rural" method="POST" action="/gracias/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contacto-copy-rural" />
+          <p hidden><label>No rellenes este campo: <input name="bot-field" /></label></p>
+          <label for="nombre-contacto">{c.contacto.nombrePlaceholder}</label>
+          <input type="text" id="nombre-contacto" name="nombre" autocomplete="name" required />
+          <label for="organizacion-contacto">{c.contacto.organizacionPlaceholder}</label>
+          <input type="text" id="organizacion-contacto" name="organizacion" autocomplete="organization" />
+          <label for="email-contacto">{c.contacto.emailPlaceholder}</label>
+          <input type="email" id="email-contacto" name="email" autocomplete="email" required />
+          <label for="mensaje-contacto">{c.contacto.mensajePlaceholder}</label>
+          <textarea id="mensaje-contacto" name="mensaje" rows="4"></textarea>
+          <label><input type="checkbox" name="acepta-politica-privacidad" value="sí" required /><span>{c.contacto.textoPrivacidad} <a href={c.contacto.urlPrivacidad} target="_blank" rel="noopener noreferrer">{c.contacto.textoEnlacePrivacidad}</a></span></label>
           <button class="btn" type="submit">{c.contacto.boton}</button>
         </form>
       </div></section>
@@ -125,15 +131,5 @@ if (videoUrl) {
       <div>{c.pie.redes.map((link, i) => <a href={link.url} target="_blank" rel="noopener noreferrer" style={i === c.pie.redes.length - 1 ? 'margin:0' : undefined}>{link.etiqueta}</a>)}</div>
     </div></div></footer>
 
-    <script is:inline>
-      function go(ev) {
-        ev.preventDefault();
-        var g = function (id) { return document.getElementById(id).value; };
-        var email = ev.currentTarget.dataset.email;
-        var d = ev.currentTarget.dataset;
-        location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(d.asunto) + '&body=' + encodeURIComponent(d.introduccion + '\n\n' + d.etiquetaNombre + ': ' + g('n') + '\n' + d.etiquetaOrganizacion + ': ' + g('o') + '\n' + d.etiquetaEmail + ': ' + g('e') + '\n\n' + g('m'));
-        return false;
-      }
-    </script>
   </body>
 </html>
