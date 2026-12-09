@@ -236,9 +236,9 @@
                             "textoHero": "Tu organización tiene una historia que contar. Investigamos un episodio documentado y lo convertimos en un relato audiovisual de ficción, creado para acercar ese pasado a tus clientes y visitantes.",
                             "tituloEjemplos": "Historias escondidas",
                             "ejemplos": [
-                                { "imagen": "/copy-rural/ruinas-historicas-entre-vegetacion.jpg", "alt": "Ruinas históricas entre vegetación", "texto": "Un antiguo monasterio vuelve a la vida cuando un huésped se cruza con un monje que acaba de recibir una noticia inesperada." },
-                                { "imagen": "/copy-rural/muros-de-un-monasterio-en-ruinas.jpg", "alt": "Muros de un monasterio histórico", "texto": "Una vendimia de otra época, contada a través de quienes trabajaron la tierra y cuidaron las primeras cepas." },
-                                { "imagen": "", "alt": "", "texto": "Un tren llega a la estación en 1929. Bajan sus pasajeros y sus conversaciones llenan el andén." }
+                                { "imagen": "/copy-rural/landing/escena-monasterio.png", "alt": "Recreación ilustrativa generada con IA de un monasterio medieval; no es una fotografía de archivo.", "texto": "Un antiguo monasterio vuelve a la vida cuando un huésped se cruza con un monje que acaba de recibir una noticia inesperada." },
+                                { "imagen": "/copy-rural/landing/escena-vendimia.png", "alt": "Recreación ilustrativa generada con IA de una vendimia histórica.", "texto": "Una vendimia de otra época, contada a través de quienes trabajaron la tierra y cuidaron las primeras cepas." },
+                                { "imagen": "/copy-rural/landing/escena-estacion-1929.png", "alt": "Recreación ilustrativa generada con IA de una estación española en 1929; no es material documental.", "texto": "Un tren llega a la estación en 1929. Bajan sus pasajeros y sus conversaciones llenan el andén." }
                             ],
                             "tituloProceso": "Cómo creamos tus historias escondidas",
                             "pasos": [
@@ -248,12 +248,12 @@
                             ],
                             "tituloAudiencias": "Una historia para cada organización",
                             "audiencias": [
-                                { "titulo": "Hoteles con historia", "imagen": "", "alt": "", "texto": "Cuenta quiénes habitaron el edificio y qué ocurrió entre sus paredes. La historia puede acompañar la estancia y la visita." },
-                                { "titulo": "Bodegas", "imagen": "", "alt": "", "texto": "Muestra qué hay detrás de una botella: la tierra, las primeras cepas y las personas que hicieron cada vendimia." },
-                                { "titulo": "Empresas familiares", "imagen": "", "alt": "", "texto": "Recupera los primeros pasos, las decisiones y las dificultades que ayudan a explicar cómo es la empresa hoy." },
-                                { "titulo": "Eventos", "imagen": "", "alt": "", "texto": "Conecta el tema, el lugar o el motivo de la celebración con un episodio documentado del pasado." },
-                                { "titulo": "Turismo y destinos", "imagen": "", "alt": "", "texto": "Presenta el municipio, la comarca o la ruta a través de las personas y costumbres que le dieron forma." },
-                                { "titulo": "Museos y cultura", "imagen": "", "alt": "", "texto": "Añade un relato a las exposiciones y visitas: recrea una escena, acompaña a un personaje o presencia un acontecimiento." }
+                                { "titulo": "Hoteles con historia", "imagen": "/copy-rural/landing/cliente-hotel-historico.png", "alt": "Imagen ilustrativa generada con IA de un hotel histórico; no representa un establecimiento real.", "texto": "Cuenta quiénes habitaron el edificio y qué ocurrió entre sus paredes. La historia puede acompañar la estancia y la visita." },
+                                { "titulo": "Bodegas", "imagen": "/copy-rural/landing/escena-vendimia.png", "alt": "Imagen ilustrativa generada con IA de una vendimia; no representa una bodega real.", "texto": "Muestra qué hay detrás de una botella: la tierra, las primeras cepas y las personas que hicieron cada vendimia." },
+                                { "titulo": "Empresas familiares", "imagen": "/copy-rural/landing/cliente-empresa-familiar.png", "alt": "Imagen ilustrativa generada con IA de un taller familiar; no representa una empresa real.", "texto": "Recupera los primeros pasos, las decisiones y las dificultades que ayudan a explicar cómo es la empresa hoy." },
+                                { "titulo": "Eventos", "imagen": "/copy-rural/landing/cliente-evento.png", "alt": "Imagen ilustrativa generada con IA de un evento cultural; no representa un evento real.", "texto": "Conecta el tema, el lugar o el motivo de la celebración con un episodio documentado del pasado." },
+                                { "titulo": "Turismo y destinos", "imagen": "/copy-rural/landing/cliente-destino-turistico.png", "alt": "Imagen ilustrativa generada con IA de un pueblo de Aragón; no representa un destino concreto.", "texto": "Presenta el municipio, la comarca o la ruta a través de las personas y costumbres que le dieron forma." },
+                                { "titulo": "Museos y cultura", "imagen": "/copy-rural/landing/cliente-museo-cultura.png", "alt": "Imagen ilustrativa generada con IA de un museo patrimonial; no representa un museo real.", "texto": "Añade un relato a las exposiciones y visitas: recrea una escena, acompaña a un personaje o presencia un acontecimiento." }
                             ],
                             "tituloCta": "¿Qué historia esconde tu organización?",
                             "textoCta": "Cuéntanos qué quieres conseguir y te explicamos cómo podría tomar forma tu Historia Escondida.",
@@ -265,8 +265,8 @@
                         },
                         "tipo": "landing",
                         "subtitulo": "Investigamos el pasado de tu organización y lo convertimos en una historia audiovisual de ficción basada en hechos documentados.",
-                        "imagen": "/copy-rural/ruinas-historicas-entre-vegetacion.jpg",
-                        "alt": "Ruinas históricas entre vegetación, imagen de una escena del pasado.",
+                        "imagen": "/copy-rural/landing/cliente-hotel-historico.png",
+                        "alt": "Imagen ilustrativa generada con IA de un hotel histórico; no representa un establecimiento real.",
                         "mostrar": true,
                         "mostrarEnMenu": true,
                         "orden": 1,
